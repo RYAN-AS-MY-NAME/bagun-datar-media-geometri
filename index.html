@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangun Datar Interaktif – Kelompok 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF1DC;--card:#FFF7EA;--pinkb:#E8C4CC;--ink:#2b2622;--head:#7E9A3A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:16px}
+button{font-family:inherit}
+/* NAV */
+.topnav{position:sticky;top:0;z-index:60;background:#5e3720;display:flex;gap:6px;align-items:center;padding:8px 12px;overflow-x:auto;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.topnav .brand{font-family:Fredoka;color:#FFE66D;font-weight:700;margin-right:6px;white-space:nowrap;font-size:18px}
+.topnav button{font-weight:800;font-size:13.5px;border:0;border-radius:999px;padding:7px 13px;background:#86512f;color:#fff;cursor:pointer;white-space:nowrap}
+.topnav button:hover{background:#a2653d}
+.topnav button.on{background:#FFE66D;color:#5e3720}
+/* WOOD + LEAVES */
+.wood{background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 210px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 3px,transparent 3px 11px),linear-gradient(180deg,#a56d48,#8a5636)}
+.leaves{height:70px;background:radial-gradient(circle at 30px 6px,#2e7a1c 30px,transparent 31px) 0 0/66px 70px repeat-x,radial-gradient(circle at 20px 22px,#5aa832 24px,transparent 25px) 20px 0/58px 70px repeat-x,radial-gradient(circle at 26px 30px,#86c440 16px,transparent 17px) 6px 0/74px 70px repeat-x}
+/* HOME */
+.hero{text-align:center;padding:4px 16px 34px;color:#fff;position:relative}
+.hero h1{font-family:Fredoka;font-weight:700;font-size:clamp(34px,6.5vw,62px);margin:4px 0 0;color:#FFE97A;line-height:1.15}
+.hero .sub{font-family:Fredoka;font-size:clamp(17px,2.6vw,23px);margin:6px auto 4px;max-width:820px}
+.hero .kelb{display:inline-block;background:#FBC9D0;color:#2b2622;font-family:Fredoka;font-weight:600;padding:6px 26px;border-radius:8px;margin-top:8px;font-size:20px}
+.deco{position:absolute;font-size:44px;opacity:.95}
+.covers{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:34px 30px;max-width:1000px;margin:0 auto;padding:10px 18px 46px}
+.outline{color:#FFE97A;text-shadow:3px 0 #E4571E,-3px 0 #E4571E,0 3px #E4571E,0 -3px #E4571E,2px 2px #E4571E,-2px -2px #E4571E,2px -2px #E4571E,-2px 2px #E4571E,3px 5px 0 #b13d0e}
+.cover{cursor:pointer;text-align:center;position:relative;transition:transform .25s}
+.cover:hover{transform:translateY(-6px) rotate(-1deg)}
+.cover .ctitle{position:relative;z-index:2;font-family:Fredoka;font-weight:700;font-size:32px;margin-bottom:-18px;line-height:1.2}
+.sky{position:relative;background:radial-gradient(ellipse 60px 26px at 25% 22%,rgba(255,255,255,.85),transparent 70%),radial-gradient(ellipse 80px 30px at 78% 34%,rgba(255,255,255,.7),transparent 70%),linear-gradient(#86c9f2,#cdeefe 60%,#9fd6f5);border-radius:8px;padding:40px 22px 26px;box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.chick{position:absolute;right:8px;top:30px;font-size:34px}
+.board{background:#F6CF55;border-radius:24px;padding:12px;box-shadow:inset 0 0 0 6px #EFBF3F,0 5px 0 #d6a535}
+.board svg{width:100%;height:auto;display:block}
+.flowhome{max-width:1100px;margin:0 auto;padding:0 18px 10px}
+.flowhome .card{margin-top:0}
+/* PAGE HEADER */
+.phead{text-align:center;padding:18px 12px 6px;position:relative;background:var(--cream)}
+.kel{font-family:Fredoka;font-weight:600;font-size:21px;display:flex;align-items:center;justify-content:center;gap:12px}
+.kel i{display:inline-block;width:min(150px,20vw);height:2px;background:#222;position:relative}
+.kel i:before,.kel i:after{content:'';position:absolute;top:-4px;width:8px;height:8px;background:#222;transform:rotate(45deg)}
+.kel i:before{left:-4px}.kel i:after{right:-4px}
+.ptitle{font-family:Fredoka;font-weight:700;font-size:clamp(38px,7.5vw,68px);margin:4px 0;line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.13)}
+.ribbon{display:inline-block;background:#FBC9D0;padding:10px 44px;font-family:Fredoka;font-weight:600;font-size:clamp(18px,3vw,24px);border-radius:8px;box-shadow:0 4px 0 #f0a8b4;position:relative;margin-bottom:8px}
+.ribbon:before,.ribbon:after{content:'';position:absolute;top:14px;border:22px solid #f4aab6;z-index:-1}
+.ribbon:before{left:-30px;border-left-color:transparent}
+.ribbon:after{right:-30px;border-right-color:transparent}
+.woodstrip{height:44px}
+/* CARDS */
+.card{background:var(--card);border:4px solid var(--pinkb);border-radius:26px;padding:18px 22px;margin:20px auto;max-width:1120px}
+.wrap{padding:0 14px 30px}
+.sec{font-family:Fredoka;font-weight:700;font-size:32px;margin:0 0 8px;color:var(--head);text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff,0 3px 4px rgba(0,0,0,.12)}
+h3{font-family:Fredoka;font-weight:600;margin:4px 0 6px;font-size:21px}
+.intro{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center}
+.intro .cover{cursor:default}.intro .cover:hover{transform:none}
+.scene{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+svg.ds{width:100%;height:auto;background:#FFFDF7;border-radius:18px;border:2px dashed #ecd2bd;display:block}
+.opts{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-weight:700}
+.opts input{transform:scale(1.25);margin-right:6px;accent-color:var(--head)}
+.sifat li{margin:4px 0}
+.hint{background:#fff3c7;border-radius:12px;padding:8px 12px;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0}
+ol.steps li{padding:9px 12px;border-radius:14px;margin:6px 0;cursor:pointer;opacity:.5;background:transparent;border-left:5px solid transparent;transition:all .25s;font-size:15.5px}
+ol.steps li.done{opacity:.75}
+ol.steps li.on{opacity:1;background:#fff;border-left-color:var(--head);box-shadow:0 3px 10px rgba(0,0,0,.07)}
+ol.steps li b.sn{display:inline-block;background:var(--head);color:#fff;border-radius:999px;padding:0 10px;margin-right:6px;font-size:13px}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{font-weight:800;font-size:14.5px;border:0;border-radius:12px;padding:9px 14px;background:var(--head);color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--pinkb);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.fbox{background:#fff;border:3px solid var(--head);border-radius:18px;padding:12px 16px;margin-top:14px}
+.ftitle{font-family:Fredoka;font-weight:600;font-size:18px;color:var(--head)}
+.formula{font-family:Fredoka;font-weight:700;font-size:28px;margin:2px 0 6px;background:#fffbe6;border-radius:10px;padding:4px 12px;display:inline-block}
+.ex{background:#f3f8ec;border-radius:10px;padding:8px 12px}
+/* CONTROL BAR */
+.ctrlbar{position:sticky;top:46px;z-index:50;background:rgba(255,250,241,.96);border-bottom:3px solid var(--pinkb);padding:8px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.06)}
+.ctrlbar .ctl-t{font-family:Fredoka;font-weight:600;color:var(--head);font-size:17px}
+.sl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px}
+.sl input{width:120px;accent-color:var(--head)}
+.sl b{display:inline-block;min-width:26px;text-align:center;background:var(--head);color:#fff;border-radius:8px;padding:0 6px}
+/* QUIZ */
+.qz .qq{font-size:17px;font-weight:700}
+.qz label{display:inline-flex;align-items:center;gap:6px;margin:6px 14px 6px 0;font-weight:700}
+.qz input{width:110px;padding:7px 10px;border:2px solid var(--pinkb);border-radius:10px;font:700 16px Nunito}
+.fb{margin-top:8px;font-weight:700}
+.fb .ok{color:#2e7d32}.fb .no{color:#c62828}
+.sol{background:#fff;border-radius:12px;padding:8px 12px;margin-top:6px;font-weight:600}
+.pager{display:flex;justify-content:space-between;max-width:1120px;margin:10px auto 30px;gap:10px}
+/* SUMMARY */
+table.sum{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:16px;overflow:hidden;font-size:15.5px}
+table.sum th{background:#7E9A3A;color:#fff;font-family:Fredoka;font-weight:600;padding:10px;text-align:left}
+table.sum td{padding:10px;border-top:1px solid #f0e2d4;vertical-align:top}
+table.sum td.f{font-family:Fredoka;font-weight:600;font-size:18px;white-space:nowrap}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.chain span{background:#fff;border:3px solid var(--pinkb);border-radius:14px;padding:6px 12px;font-weight:800}
+.chain em{font-style:normal;font-weight:800;color:#8a5636}
+footer{text-align:center;padding:18px;color:#fff;font-family:Fredoka}
+@media (max-width:860px){.scene,.intro{grid-template-columns:1fr}.intro .cover{max-width:320px;margin:0 auto}.ctrlbar{top:46px}.sl input{width:96px}}
+
+/* ---------- Notasi ruas garis (garis di atas nama sisi, mis. AB) ---------- */
+.sg{text-decoration:overline;text-decoration-thickness:1.5px;text-decoration-skip-ink:none}
+svg .sgs{text-decoration:overline}
+
+/* ---------- Dua tampilan: Gambar Alur dan Animasi ---------- */
+h3.vh{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:20px}
+h3.vh:first-of-type{margin-top:6px}
+h3.vh span{font-family:Nunito,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.02em;background:var(--head);color:#fff;border-radius:999px;padding:2px 10px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px}
+.fig{margin:0;position:relative;background:#fff;border:2px solid #f0e2d4;border-radius:18px;padding:10px 10px 12px}
+.fig svg.ds{border-style:solid;border-color:#f3e4d6}
+.fig .fnum{position:absolute;top:16px;right:16px;z-index:2;width:34px;height:34px;border-radius:50%;background:#3E9E7A;color:#fff;font:700 18px/34px Fredoka,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.fig figcaption{font-size:15px;margin-top:8px;padding:0 4px}
+.fig figcaption b:first-child{color:var(--head)}
+</style>
+</head>
+<body>
+<nav class="topnav" id="nav"></nav>
+<main id="view"></main>
+
+<script>
+/* UTIL – fungsi bantu umum (SVG, angka, animasi, notasi ruas garis) */
+const NS = 'http://www.w3.org/2000/svg';
+
+/* Wadah data bangun. Setiap file di js/bangun/ mengisi SHAPES[id]. */
+const SHAPES = {};
+
+/* ---------- Notasi ruas garis ----------
+   Setiap nama sisi/ruas garis yang terdiri atas dua huruf kapital
+   (mis. AB, BC, DO) otomatis diberi garis di atasnya.
+   Nama bangun (ABCD, AED, AHED) dan titik tunggal (A, E′) tidak ikut. */
+const SEG_RE = /\b([A-HO]{2})\b/g;
+
+/* Untuk teks HTML: AB  ->  <span class="sg">AB</span> */
+function seg(html) {
+  return String(html).replace(SEG_RE, '<span class="sg">$1</span>');
+}
+
+/* Untuk teks SVG: isi elemen <text>, ruas garis dibuat <tspan class="sgs"> */
+function setSegText(el, txt) {
+  String(txt).split(/\b([A-HO]{2})\b/).forEach((part, i) => {
+    if (!part) return;
+    if (i % 2) {
+      const ts = document.createElementNS(NS, 'tspan');
+      ts.setAttribute('class', 'sgs');
+      ts.textContent = part;
+      el.appendChild(ts);
+    } else {
+      el.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
+/* ---------- SVG ---------- */
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function T(parent, x, y, txt, attrs) {
+  const t = S('text', Object.assign({
+    x: x, y: y, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+    'font-size': 15, 'font-weight': 800, fill: '#222', 'font-family': 'Nunito, sans-serif'
+  }, attrs || {}), parent);
+  setSegText(t, txt);
+  return t;
+}
+function label(svg, p, txt, opt) {
+  return T(svg, p[0], p[1], txt, Object.assign({
+    'font-size': 16, fill: '#1d1d1d', stroke: '#FFFDF7', 'stroke-width': 4,
+    'paint-order': 'stroke', 'stroke-linejoin': 'round'
+  }, opt || {}));
+}
+
+/* ---------- Angka & geometri ---------- */
+const pts = a => a.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+const isInt = x => Math.abs(x - Math.round(x)) < 1e-9;
+const fmt = n => { const r = Math.round(n * 100) / 100; return (isInt(r) ? String(Math.round(r)) : String(r)).replace('.', ','); };
+const eq = x => isInt(Math.round(x * 1e6) / 1e6) ? '=' : '≈';
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const centroid = a => [a.reduce((s, p) => s + p[0], 0) / a.length, a.reduce((s, p) => s + p[1], 0) / a.length];
+const unit = (a, b) => { const x = a[0] - b[0], y = a[1] - b[1], L = Math.hypot(x, y) || 1; return [x / L, y / L]; };
+const outward = (p, c, d) => { const u = unit(p, c); return [p[0] + u[0] * (d || 16), p[1] + u[1] * (d || 16)]; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const SIDEC = ['#D32F2F', '#1565C0', '#2E7D32', '#6A1B9A'];
+const ROPE = '#9C5B2E';
+
+/* Peta koordinat satuan petak -> piksel */
+function makeMap(x0, x1, y0, y1, W, H, pad, maxU) {
+  const U = Math.min(maxU || 46, (W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  const ox = (W - (x1 - x0) * U) / 2 - x0 * U, oy = (H + (y1 - y0) * U) / 2 + y0 * U;
+  return { U: U, ox: ox, oy: oy, P: (x, y) => [ox + x * U, oy - y * U] };
+}
+
+/* ---------- Gambar dasar ---------- */
+function line(svg, a, b, attrs) {
+  return S('line', Object.assign({ x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#222', 'stroke-width': 2, 'stroke-linecap': 'round' }, attrs || {}), svg);
+}
+function dashed(svg, a, b, color) {
+  return line(svg, a, b, { stroke: color || '#222', 'stroke-dasharray': '6 5', 'stroke-width': 2 });
+}
+/* Garis ukuran (dimensi) sejajar ruas p1-p2, menjauh dari titik `away` */
+function dim(svg, p1, p2, txt, away, color, off) {
+  color = color || '#333'; off = off || 16;
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1;
+  let nx = -dy / L, ny = dx / L;
+  const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
+  if (away && ((away[0] - mx) * nx + (away[1] - my) * ny) > 0) { nx = -nx; ny = -ny; }
+  const a = [p1[0] + nx * off, p1[1] + ny * off], b = [p2[0] + nx * off, p2[1] + ny * off];
+  line(svg, a, b, { stroke: color, 'stroke-width': 1.6 });
+  [a, b].forEach(q => line(svg, [q[0] - nx * 5, q[1] - ny * 5], [q[0] + nx * 5, q[1] + ny * 5], { stroke: color, 'stroke-width': 1.6 }));
+  const anchor = nx > 0.6 ? 'start' : nx < -0.6 ? 'end' : 'middle';
+  const d = anchor === 'middle' ? 13 : 7;
+  label(svg, [mx + nx * (off + d), my + ny * (off + d)], txt, { fill: color, 'font-size': 14, 'text-anchor': anchor });
+}
+/* Label nama sisi di tengah sisi, di luar bangun */
+function sideTag(svg, p1, p2, txt, c, color, off) {
+  const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1;
+  let nx = -dy / L, ny = dx / L;
+  if (((c[0] - mx) * nx + (c[1] - my) * ny) > 0) { nx = -nx; ny = -ny; }
+  const anchor = nx > 0.6 ? 'start' : nx < -0.6 ? 'end' : 'middle';
+  off = off || 12;
+  label(svg, [mx + nx * off, my + ny * off], txt, { fill: color, 'font-size': 15, 'text-anchor': anchor });
+}
+function rightAngle(svg, V, P1, P2, size, color) {
+  const s = size || 12, u1 = unit(P1, V), u2 = unit(P2, V);
+  S('polyline', { points: pts([[V[0] + u1[0] * s, V[1] + u1[1] * s], [V[0] + u1[0] * s + u2[0] * s, V[1] + u1[1] * s + u2[1] * s], [V[0] + u2[0] * s, V[1] + u2[1] * s]]), fill: 'none', stroke: color || '#222', 'stroke-width': 1.8 }, svg);
+}
+function angleMark(svg, V, P1, P2) {
+  const u1 = unit(P1, V), u2 = unit(P2, V);
+  const ang = Math.acos(Math.max(-1, Math.min(1, u1[0] * u2[0] + u1[1] * u2[1]))) * 180 / Math.PI;
+  if (Math.abs(ang - 90) < 0.5) { rightAngle(svg, V, P1, P2, 14, '#C2185B'); }
+  else {
+    const r = 22, s = [V[0] + u1[0] * r, V[1] + u1[1] * r], e = [V[0] + u2[0] * r, V[1] + u2[1] * r];
+    const sweep = (u1[0] * u2[1] - u1[1] * u2[0]) > 0 ? 1 : 0;
+    S('path', { d: `M${s[0]} ${s[1]} A${r} ${r} 0 0 ${sweep} ${e[0]} ${e[1]}`, fill: 'none', stroke: '#C2185B', 'stroke-width': 2.2 }, svg);
+  }
+  const b = unit([u1[0] + u2[0], u1[1] + u2[1]], [0, 0]);
+  label(svg, [V[0] + b[0] * 44, V[1] + b[1] * 44], Math.round(ang) + '°', { fill: '#C2185B', 'font-size': 13 });
+}
+/* Panah perpindahan dari a ke b */
+function arrow(svg, a, b, color, opacity) {
+  const u = unit(b, a), L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (L < 30) return;
+  const s = [a[0] + u[0] * 12, a[1] + u[1] * 12], e = [b[0] - u[0] * 12, b[1] - u[1] * 12];
+  const g = S('g', { opacity: opacity == null ? 1 : opacity }, svg);
+  line(g, s, e, { stroke: color, 'stroke-width': 2.4, 'stroke-dasharray': '2 5' });
+  const n = [-u[1], u[0]];
+  S('polygon', { points: pts([e, [e[0] - u[0] * 11 + n[0] * 6, e[1] - u[1] * 11 + n[1] * 6], [e[0] - u[0] * 11 - n[0] * 6, e[1] - u[1] * 11 - n[1] * 6]]), fill: color }, g);
+}
+
+/* Animasi berbasis requestAnimationFrame; fn(t) dengan t 0..1 */
+function animate(dur, fn) {
+  return new Promise(res => {
+    const t0 = performance.now();
+    function f(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      if (fn(t) === false) { res(false); return; }
+      if (t < 1) requestAnimationFrame(f); else res(true);
+    }
+    requestAnimationFrame(f);
+  });
+}
+
+/* SCENES – jenis-jenis animasi
+   1. pieceScene : potong-tempel (jajargenjang, trapesium, belah ketupat,
+                   layang-layang). Posisi sebelum dipindahkan tetap terlihat
+                   sebagai bayangan putus-putus dengan panah perpindahan.
+   2. gridScene  : hitung petak per kolom (persegi panjang, bujur sangkar)
+   3. ropeScene  : tali keliling (semua bangun) */
+
+/* ---------- Pose bagian bangun (geser / putar / balik) ---------- */
+const I0 = { dx: 0, dy: 0, rot: 0, fx: 1 };
+const mv = (dx, dy) => ({ dx: dx, dy: dy, rot: 0, fx: 1 });
+function applyPose(p, c, q) {
+  const x = (p[0] - c[0]) * q.fx, y = p[1] - c[1], r = q.rot * Math.PI / 180, co = Math.cos(r), si = Math.sin(r);
+  return [c[0] + q.dx + x * co - y * si, c[1] + q.dy + x * si + y * co];
+}
+function lerpPose(a, b, k) {
+  return { dx: a.dx + (b.dx - a.dx) * k, dy: a.dy + (b.dy - a.dy) * k, rot: a.rot + (b.rot - a.rot) * k, fx: a.fx + (b.fx - a.fx) * k };
+}
+function poseFromMap(ptsArr, rot, fx, src, dst) {
+  const c = centroid(ptsArr), q = applyPose(src, c, { dx: 0, dy: 0, rot: rot, fx: fx });
+  return { dx: dst[0] - q[0], dy: dst[1] - q[1], rot: rot, fx: fx };
+}
+const samePose = (a, b) => Math.abs(a.dx - b.dx) < .5 && Math.abs(a.dy - b.dy) < .5 && Math.abs(a.rot - b.rot) < .1 && a.fx === b.fx;
+
+/* Bayangan (garis putus-putus) posisi sebuah bagian sebelum dipindahkan */
+function ghost(svg, pc, pose) {
+  const gp = pc.pts.map(p => applyPose(p, pc.c, pose));
+  S('polygon', { points: pts(gp), fill: pc.fill, 'fill-opacity': .16, stroke: '#666', 'stroke-width': 1.8, 'stroke-dasharray': '7 5', 'stroke-linejoin': 'round' }, svg);
+  return applyPose(pc.c, pc.c, pose);
+}
+function ghostLegend(svg, txt) {
+  S('rect', { x: 12, y: 9, width: 28, height: 16, rx: 2, fill: '#999', 'fill-opacity': .16, stroke: '#666', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, svg);
+  label(svg, [48, 17], txt, { 'text-anchor': 'start', 'font-size': 13, fill: '#555' });
+}
+
+/* ---------- 1. Potong-tempel ----------
+   cfg.pieces : bagian-bagian bangun {pts,names,fill,stroke,edges,lines,dims}
+   cfg.poses  : pose setiap bagian pada langkah 0..N
+   cfg.over0 / overStep / overFinal : keterangan tambahan per langkah   */
+function pieceScene(cfg) {
+  cfg.pieces.forEach(p => p.c = centroid(p.pts));
+
+  function drawPieces(svg, prev, cur, k) {
+    cfg.pieces.forEach((pc, i) => {
+      const pose = lerpPose(prev[i], cur[i], k);
+      pc.tp = pc.pts.map(p => applyPose(p, pc.c, pose));
+      pc.tc = applyPose(pc.c, pc.c, pose);
+      S('polygon', { points: pts(pc.tp), fill: pc.fill, stroke: pc.stroke || '#222', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, svg);
+      (pc.edges || []).forEach((col, e) => { if (col) line(svg, pc.tp[e], pc.tp[(e + 1) % pc.tp.length], { stroke: col, 'stroke-width': 3.5 }); });
+      pc.tl = (pc.lines || []).map(L => {
+        const a = applyPose(L.a, pc.c, pose), b = applyPose(L.b, pc.c, pose);
+        line(svg, a, b, { stroke: L.color || '#222', 'stroke-width': L.w || 2, 'stroke-dasharray': L.dash || 'none' });
+        return { a: a, b: b, label: L.label };
+      });
+    });
+  }
+  function pieceLabels(svg) {
+    cfg.pieces.forEach(pc => {
+      pc.names.forEach((nm, j) => { if (nm) label(svg, outward(pc.tp[j], pc.tc, 15), nm, { 'font-size': 14 }); });
+      (pc.dims || []).forEach(d => dim(svg, pc.tp[d[0]], pc.tp[d[1]], d[2], pc.tc, '#444', d[3] || 12));
+      pc.tl.forEach(L => { if (L.label) label(svg, [(L.a[0] + L.b[0]) / 2 + 11, (L.a[1] + L.b[1]) / 2], L.label, { 'font-size': 13, 'text-anchor': 'start' }); });
+    });
+  }
+
+  /* Gambar keadaan langkah i.
+     k      : kemajuan perpindahan dari langkah i-1 ke langkah i (0..1)
+     gIdx   : langkah yang posisinya digambar sebagai bayangan putus-putus
+     legend : keterangan bayangan */
+  function render(svg, i, k, gIdx, legend) {
+    const N = cfg.N, prev = cfg.poses[Math.max(0, i - 1)], cur = cfg.poses[i];
+    const moved = [];
+    if (i > 0 && gIdx != null) {
+      const gp = cfg.poses[gIdx];
+      cfg.pieces.forEach((pc, j) => { if (!samePose(gp[j], cur[j])) moved.push([pc, ghost(svg, pc, gp[j])]); });
+    }
+    drawPieces(svg, prev, cur, k);
+    if (i === 0) { cfg.over0(svg); return; }
+    if (i < N) {
+      pieceLabels(svg);
+      cfg.overStep && cfg.overStep(svg, i, k);
+    } else {
+      cfg.overFinal(S('g', { opacity: k }, svg));
+    }
+    moved.forEach(m => arrow(svg, m[1], m[0].tc, '#555', k));
+    if (moved.length) ghostLegend(svg, legend);
+  }
+
+  /* Tampilan animasi: satu gambar yang bergerak langkah demi langkah */
+  cfg.draw = function (svg, step, t) {
+    const N = cfg.N;
+    render(svg, step, step === 0 ? 1 : ease(t), step === N ? 0 : step - 1,
+      step === N ? 'posisi awal sebelum dipindahkan' : 'posisi sebelum langkah ini');
+  };
+  /* Tampilan gambar alur: gambar ke-n, bayangan = posisi pada gambar ke-(n-1) */
+  cfg.drawFlow = function (svg, i, fromIdx, fromNo) {
+    render(svg, i, 1, fromIdx, 'posisi pada Gambar ' + fromNo);
+  };
+  return cfg;
+}
+
+/* ---------- 2. Hitung petak per kolom ----------
+   cols = banyaknya kolom (= panjang), rows = banyaknya baris (= lebar)
+   Petak diisi kolom demi kolom, sehingga
+   banyak petak = rows + rows + ... (sebanyak cols kali) = cols × rows. */
+function gridScene(cols, rows, colors, symP, symL, W, H) {
+  const padL = 120, padR = 104, padT = 66, padB = 150;
+  const U = Math.min(60, (W - padL - padR) / cols, (H - padT - padB) / rows);
+  const gx = padL + ((W - padL - padR) - cols * U) / 2, gy = padT + ((H - padT - padB) - rows * U) / 2;
+  const P = (x, y) => [gx + x * U, gy + (rows - y) * U];
+  const fs = Math.min(12.5, U * .27);
+  return {
+    N: 3, W: W, H: H, dur: [0, 1500, 2600, 1200],
+    draw(svg, step, t) {
+      const k = step === 0 ? 1 : ease(t);
+      let filled = 0;
+      if (step === 1) filled = Math.floor(k * rows + 1e-6);
+      else if (step === 2) filled = rows + Math.floor(k * (cols - 1) * rows + 1e-6);
+      else if (step === 3) filled = cols * rows;
+
+      for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+        const n = c * rows + r + 1, on = n <= filled, xy = P(c, rows - r);
+        S('rect', { x: xy[0], y: xy[1], width: U, height: U, fill: on ? colors[c % 2] : '#fff', stroke: on ? '#333' : '#cdb9a5', 'stroke-dasharray': on ? 'none' : '4 3', 'stroke-width': on ? 1.2 : 1 }, svg);
+        if (on) T(svg, xy[0] + U / 2, xy[1] + U / 2, String(n), { 'font-size': Math.min(16, U * .42) });
+      }
+      const A = P(0, rows), B = P(cols, rows), C = P(cols, 0), D = P(0, 0), ce = P(cols / 2, rows / 2), base = D[1];
+      S('rect', { x: A[0], y: A[1], width: cols * U, height: rows * U, fill: 'none', stroke: '#1d1d1d', 'stroke-width': 2.6 }, svg);
+      [['A', A], ['B', B], ['C', C], ['D', D]].forEach(v => label(svg, outward(v[1], ce, 18), v[0], { 'font-size': 17 }));
+
+      /* label kolom di bawah setiap kolom yang sudah terisi */
+      const colsShown = Math.ceil(filled / rows - 1e-9);
+      for (let c = 0; c < colsShown; c++) {
+        const x = P(c + .5, 0)[0];
+        label(svg, [x, base + 14], 'kolom', { 'font-size': fs, fill: '#5e3720' });
+        label(svg, [x, base + 29], String(c + 1), { 'font-size': fs + 2, fill: '#5e3720' });
+        if (step >= 3) {
+          label(svg, [x, base + 47], String(rows), { 'font-size': fs + 2, fill: SIDEC[1] });
+          label(svg, [x, base + 62], 'petak', { 'font-size': fs, fill: SIDEC[1] });
+        }
+      }
+      /* label baris di kanan */
+      if (step >= 1) for (let r = 0; r < rows; r++) {
+        label(svg, [C[0] + 26, P(0, rows - r - .5)[1]], 'baris ' + (r + 1), { 'text-anchor': 'start', 'font-size': 13.5, fill: '#5e3720' });
+      }
+      if (step >= 1) dim(svg, D, A, `${symL} = ${rows} baris`, ce, SIDEC[1], 20);
+      if (step >= 2) dim(svg, A, B, `${symP} = ${cols} kolom`, ce, SIDEC[0], 18);
+      if (step >= 3) {
+        const g = S('g', { opacity: k }, svg);
+        const rep = Array(cols).fill(rows).join(' + ');
+        label(g, [W / 2, base + 96], `${rep} = ${cols} × ${rows} = ${cols * rows} petak`, { 'font-size': 17, fill: '#8a1c4a' });
+        label(g, [W / 2, base + 122], `Luas = banyaknya kolom × banyaknya baris = ${symP} × ${symL}`, { 'font-size': 15, fill: '#8a1c4a' });
+      }
+    }
+  };
+}
+
+/* ---------- 3. Tali keliling ---------- */
+function ropeScene(sh, st, W, H) {
+  const g = sh.geom(st), names = g.order.split(''), Vu = names.map(n => g.V[n]);
+  const xs = Vu.map(v => v[0]), ys = Vu.map(v => v[1]);
+  const m = makeMap(Math.min(...xs) - 1.4, Math.max(...xs) + 1.4, Math.min(...ys) - 1.3, Math.max(...ys) + 1.3, W, 255, 4, 46);
+  const V = Vu.map(v => m.P(v[0], v[1])), c = centroid(V);
+  const segs = V.map((p, i) => [p, V[(i + 1) % 4]]);
+  const segPx = segs.map(s => Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1])), per = segPx.reduce((a, b) => a + b, 0);
+  const total = g.sides.reduce((s, x) => s + x[1], 0), sc = Math.min(m.U, (W - 90) / total), x0 = (W - total * sc) / 2, yR = 305;
+  return {
+    N: 3, W: W, H: H, dur: [0, 3200, 2400, 1200],
+    draw(svg, step, t) {
+      const k = step === 0 ? 1 : ease(t);
+      S('polygon', { points: pts(V), fill: sh.light, stroke: '#555', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+      if (step >= 2) { const op = step === 2 ? k : 1; segs.forEach((s, i) => line(svg, s[0], s[1], { stroke: SIDEC[g.sides[i][2]], 'stroke-width': 5, opacity: op })); }
+      /* nama setiap sisi (p, l, a, b, kaki, s, s₁, s₂) di tengah sisi */
+      g.sides.forEach((sd, i) => sideTag(svg, segs[i][0], segs[i][1], sd[3], c, SIDEC[sd[2]], 13));
+      names.forEach((n, i) => label(svg, outward(V[i], c, 18), n, { 'font-size': 17 }));
+      if (step === 0) {
+        S('circle', { cx: V[0][0], cy: V[0][1], r: 7, fill: ROPE }, svg);
+        label(svg, [V[0][0] - 30, V[0][1] + (V[0][1] < c[1] ? -22 : 22)], 'titik awal', { 'font-size': 13, fill: ROPE });
+      }
+      if (step === 1) {
+        let d = k * per; const arr = [V[0]]; let cur = V[0];
+        for (let i = 0; i < 4; i++) {
+          if (d >= segPx[i] - 1e-9) { d -= segPx[i]; cur = V[(i + 1) % 4]; arr.push(cur); }
+          else { const f = d / segPx[i], a = segs[i][0], b = segs[i][1]; cur = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; arr.push(cur); break; }
+        }
+        S('polyline', { points: pts(arr), fill: 'none', stroke: ROPE, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+        S('circle', { cx: cur[0], cy: cur[1], r: 7, fill: ROPE, stroke: '#fff', 'stroke-width': 2 }, svg);
+      }
+      if (step === 2) S('polygon', { points: pts(V), fill: 'none', stroke: ROPE, 'stroke-width': 5, opacity: 1 - k }, svg);
+      if (step >= 2) {
+        let len = (step === 2 ? k : 1) * total, x = x0;
+        line(svg, [x0, yR - 9], [x0, yR + 9], { stroke: '#333', 'stroke-width': 2 });
+        g.sides.forEach((sd, i) => {
+          const L = sd[1], vis = Math.max(0, Math.min(L, len)); len -= L;
+          if (vis <= 0) { x += L * sc; return; }
+          line(svg, [x, yR], [x + vis * sc, yR], { stroke: SIDEC[sd[2]], 'stroke-width': 9, 'stroke-linecap': 'butt' });
+          if (vis >= L - 1e-9) {
+            line(svg, [x + L * sc, yR - 9], [x + L * sc, yR + 9], { stroke: '#333', 'stroke-width': 2 });
+            label(svg, [x + L * sc / 2, yR - 20 - (i % 2) * 18], `${sd[0]} = ${sd[3]} ${eq(L)} ${fmt(L)}`, { 'font-size': 13, fill: SIDEC[sd[2]] });
+          }
+          x += L * sc;
+        });
+      }
+      if (step >= 3) {
+        const gg = S('g', { opacity: k }, svg);
+        S('rect', { x: x0 - 6, y: yR + 12, width: total * sc + 12, height: 24, rx: 4, fill: '#FFE9A8', stroke: '#b08a2e' }, gg);
+        const every = sc < 14 ? 5 : sc < 24 ? 2 : 1;
+        for (let u = 0; u <= Math.floor(total + 1e-9); u++) {
+          const xx = x0 + u * sc;
+          line(gg, [xx, yR + 12], [xx, yR + (u % 5 === 0 ? 24 : 19)], { stroke: '#6b4e10', 'stroke-width': 1.2 });
+          if (u % every === 0) T(gg, xx, yR + 30, String(u), { 'font-size': 9.5, fill: '#6b4e10' });
+        }
+        T(gg, x0 + total * sc, yR + 44, 'penggaris (satuan petak)', { 'font-size': 11, 'text-anchor': 'end', fill: '#6b4e10' });
+        const vals = g.sides.map(s => fmt(s[1])).join(' + ');
+        label(gg, [W / 2, yR + 70], `Panjang tali = AB + BC + CD + DA = ${vals} ${eq(total)} ${fmt(total)} petak`, { 'font-size': 16, fill: '#8a1c4a' });
+      }
+    }
+  };
+}
+
+/* Teks langkah keliling (sama untuk semua bangun, langkah 3 khusus per bangun) */
+function kelTexts(sh, st) {
+  return [
+    '<b>Keliling</b> adalah panjang seluruh batas (tepi) luar bangun. Siapkan seutas tali dan letakkan ujungnya di titik sudut A.',
+    'Lilitkan tali mengikuti tepi bangun: dari A ke B, dari B ke C, dari C ke D, lalu dari D kembali ke A.',
+    'Lepaskan tali, lalu bentangkan lurus. Tali tersusun dari potongan sepanjang AB, BC, CD, dan DA. Potongan yang berwarna sama panjangnya sama.',
+    sh.kel3(st)
+  ];
+}
+
+/* PERSEGI PANJANG */
+SHAPES.pp = {
+  id: 'pp', name: 'Persegi Panjang',
+  title: [['Persegi ', '#7A8F3A'], ['Panjang', '#F58DA2']],
+  head: '#7E9A3A', light: '#c9d7f2',
+  coverSvg: '<svg viewBox="0 0 230 150"><rect x="38" y="30" width="154" height="92" fill="#00337A" stroke="#000" stroke-width="1.5"/></svg>',
+  params: [
+    { k: 'p', label: 'Panjang p (AB)', min: 2, max: 8, v: 4 },
+    { k: 'l', label: 'Lebar l (AD)', min: 1, max: 5, v: 2 }
+  ],
+
+  intro: 'Persegi panjang adalah bangun datar segi empat yang memiliki dua pasang sisi berhadapan yang sejajar dan sama panjang, serta keempat sudutnya siku-siku (90°).',
+
+  sifat: [
+    'Memiliki 4 sisi: AB = DC = panjang (p) dan AD = BC = lebar (l).',
+    'Sisi yang berhadapan sejajar: AB ∥ DC dan AD ∥ BC.',
+    'Keempat sudutnya siku-siku: ∠A = ∠B = ∠C = ∠D = 90°, jumlahnya 360°.',
+    'Kedua diagonalnya (AC dan BD) sama panjang dan saling membagi dua sama panjang.'
+  ],
+
+  geom(s) {
+    return {
+      V: { A: [0, s.l], B: [s.p, s.l], C: [s.p, 0], D: [0, 0] }, order: 'ABCD',
+      sides: [['AB', s.p, 0, 'p'], ['BC', s.l, 1, 'l'], ['CD', s.p, 0, 'p'], ['DA', s.l, 1, 'l']],
+      cells: { cols: s.p, rows: s.l, colors: ['#FFF07A', '#00C060'] }
+    };
+  },
+
+  /* Gambar alur (Tampilan 1): langkah animasi yang dijadikan gambar, sesuai PDF */
+  luasFlow: [1,2,3],
+
+  /* ---------- LUAS ---------- */
+  luas(s, W, H) { return gridScene(s.p, s.l, ['#FFF07A', '#9BE3B4'], 'p', 'l', W, H); },
+  luasTexts(s) {
+    const { p, l } = s, rep = Array(p).fill(l).join(' + ');
+    return [
+      '<b>Luas</b> adalah banyaknya petak satuan (persegi berukuran 1 × 1) yang menutupi seluruh bagian dalam bangun, tanpa celah dan tanpa tumpang tindih. Petak-petak tersusun dalam <b>kolom</b> (susunan tegak, dari atas ke bawah) dan <b>baris</b> (susunan mendatar, dari kiri ke kanan).',
+      `Tutup <b>kolom pertama</b> (kolom paling kiri) dengan petak. Satu kolom berisi <b>${l} petak</b>, yaitu sebanyak banyaknya baris. Banyaknya baris sama dengan lebar l = AD = ${l}.`,
+      `Tutup kolom-kolom berikutnya. Setiap kolom berisi ${l} petak. Banyaknya kolom ada <b>${p}</b>, sama dengan panjang p = AB = ${p}. Seluruh bagian dalam persegi panjang tertutup oleh <b>${p * l} petak</b>.`,
+      `Jumlahkan banyak petak pada setiap kolom. Ada ${p} kolom dan setiap kolom berisi ${l} petak, sehingga ${rep} = ${p} × ${l} = ${p * l}. Bentuk ${p} × ${l} berarti ${l} dijumlahkan sebanyak ${p} kali. Jadi, <b>Luas = banyaknya kolom × banyaknya baris = p × l</b>.`
+    ];
+  },
+  luasBox(s) {
+    return `<div class="ftitle">Rumus Luas Persegi Panjang</div><div class="formula">L = p × l</div>
+  <p class="ex"><b>Contoh sesuai bentuk sekarang:</b> p = ${s.p}, l = ${s.l} → L = ${s.p} × ${s.l} = <b>${s.p * s.l} petak persegi</b> (satuan luas).</p>`;
+  },
+
+  /* ---------- KELILING ---------- */
+  kel3(s) {
+    const { p, l } = s;
+    return `Ukur tali dengan penggaris: AB + BC + CD + DA = ${p} + ${l} + ${p} + ${l} = <b>${2 * (p + l)} petak</b>. Karena AB = CD = p dan BC = DA = l (warna sama), maka K = p + l + p + l = (p + l) + (p + l) = <b>2 × (p + l)</b>.`;
+  },
+  kelBox(s) {
+    return `<div class="ftitle">Rumus Keliling Persegi Panjang</div><div class="formula">K = 2 × (p + l)</div>
+  <p class="ex"><b>Contoh:</b> K = 2 × (${s.p} + ${s.l}) = 2 × ${s.p + s.l} = <b>${2 * (s.p + s.l)} satuan panjang</b>.</p>`;
+  },
+
+  quiz() {
+    const p = rnd(5, 15), l = rnd(2, p - 1);
+    return {
+      q: `Sebuah persegi panjang memiliki panjang ${p} cm dan lebar ${l} cm. Berapa luas dan kelilingnya?`,
+      L: p * l, K: 2 * (p + l),
+      sol: `L = p × l = ${p} × ${l} = ${p * l} cm²<br>K = 2 × (p + l) = 2 × (${p} + ${l}) = ${2 * (p + l)} cm`
+    };
+  }
+};
+
+/* BUJUR SANGKAR */
+SHAPES.bs = {
+  id: 'bs', name: 'Bujur Sangkar',
+  title: [['Bujur ', '#7A8F3A'], ['Sangkar', '#F58DA2']],
+  head: '#7E9A3A', light: '#dbe3bb',
+  coverSvg: '<svg viewBox="0 0 230 150"><rect x="64" y="22" width="104" height="104" fill="#7F8C3F" stroke="#000" stroke-width="1.5"/></svg>',
+  params: [{ k: 's', label: 'Sisi s (AB)', min: 2, max: 7, v: 4 }],
+
+  intro: 'Bujur sangkar (persegi) adalah segi empat yang keempat sisinya sama panjang dan keempat sudutnya siku-siku (90°). Bujur sangkar adalah persegi panjang istimewa yang panjang dan lebarnya sama (p = l = s).',
+
+  sifat: [
+    'Keempat sisinya sama panjang: AB = BC = CD = DA = s.',
+    'Sisi yang berhadapan sejajar: AB ∥ DC dan AD ∥ BC.',
+    'Keempat sudutnya siku-siku (90°), jumlahnya 360°.',
+    'Kedua diagonal (AC dan BD) sama panjang, berpotongan tegak lurus, dan saling membagi dua sama panjang.'
+  ],
+
+  geom(s) {
+    const a = s.s;
+    return {
+      V: { A: [0, a], B: [a, a], C: [a, 0], D: [0, 0] }, order: 'ABCD',
+      sides: [['AB', a, 0, 's'], ['BC', a, 0, 's'], ['CD', a, 0, 's'], ['DA', a, 0, 's']],
+      cells: { cols: a, rows: a, colors: ['#C3CF8F', '#FFF08A'] }
+    };
+  },
+
+  /* Gambar alur (Tampilan 1): langkah animasi yang dijadikan gambar, sesuai PDF */
+  luasFlow: [1,2,3],
+
+  /* ---------- LUAS ---------- */
+  luas(s, W, H) { return gridScene(s.s, s.s, ['#C3CF8F', '#FFF08A'], 's', 's', W, H); },
+  luasTexts(s) {
+    const a = s.s, rep = Array(a).fill(a).join(' + ');
+    return [
+      '<b>Luas</b> adalah banyaknya petak satuan (persegi berukuran 1 × 1) yang menutupi seluruh bagian dalam bujur sangkar, tanpa celah dan tanpa tumpang tindih. Petak-petak tersusun dalam <b>kolom</b> (susunan tegak, dari atas ke bawah) dan <b>baris</b> (susunan mendatar, dari kiri ke kanan).',
+      `Tutup <b>kolom pertama</b> (kolom paling kiri) dengan petak. Satu kolom berisi <b>${a} petak</b>, yaitu sebanyak banyaknya baris. Banyaknya baris sama dengan panjang sisi AD, yaitu s = ${a}.`,
+      `Tutup kolom-kolom berikutnya. Setiap kolom berisi ${a} petak. Banyaknya kolom ada <b>${a}</b>, sama dengan panjang sisi AB, yaitu s = ${a}. Seluruh bagian dalam bujur sangkar tertutup oleh <b>${a * a} petak</b>.`,
+      `Jumlahkan banyak petak pada setiap kolom. Ada ${a} kolom dan setiap kolom berisi ${a} petak, sehingga ${rep} = ${a} × ${a} = ${a * a}. Bentuk ${a} × ${a} berarti ${a} dijumlahkan sebanyak ${a} kali. Jadi, <b>Luas = banyaknya kolom × banyaknya baris = s × s</b>.`
+    ];
+  },
+  luasBox(s) {
+    const a = s.s;
+    return `<div class="ftitle">Rumus Luas Bujur Sangkar</div><div class="formula">L = s × s</div>
+  <p class="ex"><b>Contoh:</b> s = ${a} → L = ${a} × ${a} = <b>${a * a} petak persegi</b>.</p>`;
+  },
+
+  /* ---------- KELILING ---------- */
+  kel3(s) {
+    const a = s.s;
+    return `Ukur tali dengan penggaris: AB + BC + CD + DA = ${a} + ${a} + ${a} + ${a} = <b>${4 * a} petak</b>. Karena keempat sisi bujur sangkar sama panjang, AB = BC = CD = DA = s (semua berwarna sama), maka K = s + s + s + s = <b>4 × s</b>.`;
+  },
+  kelBox(s) {
+    const a = s.s;
+    return `<div class="ftitle">Rumus Keliling Bujur Sangkar</div><div class="formula">K = 4 × s</div>
+  <p class="ex"><b>Contoh:</b> K = 4 × ${a} = <b>${4 * a} satuan panjang</b>.</p>`;
+  },
+
+  quiz() {
+    const a = rnd(3, 15);
+    return {
+      q: `Sebuah bujur sangkar memiliki panjang sisi ${a} cm. Berapa luas dan kelilingnya?`,
+      L: a * a, K: 4 * a,
+      sol: `L = s × s = ${a} × ${a} = ${a * a} cm²<br>K = 4 × s = 4 × ${a} = ${4 * a} cm`
+    };
+  }
+};
+
+/* JAJARGENJANG */
+SHAPES.jg = {
+  id: 'jg', name: 'Jajargenjang',
+  title: [['Jajargenjang', '#7A8F3A']],
+  head: '#F28C1E', light: '#ffd9b8', fill: '#FFBE8A',
+  coverSvg: '<svg viewBox="0 0 230 150"><polygon points="28,126 72,26 202,26 158,126" fill="#F45F2A" stroke="#000" stroke-width="1.5"/></svg>',
+  params: [
+    { k: 'a', label: 'Alas a (AB)', min: 4, max: 8, v: 5 },
+    { k: 't', label: 'Tinggi t (AE)', min: 2, max: 5, v: 3 },
+    { k: 'g', label: 'Kemiringan', min: 1, max: 3, v: 1 }
+  ],
+
+  intro: 'Jajargenjang adalah segi empat yang kedua pasang sisi berhadapannya sejajar dan sama panjang, tetapi sudut-sudutnya tidak harus siku-siku.',
+
+  sifat: [
+    'Sisi berhadapan sama panjang: AB = DC = a (alas) dan AD = BC = b (sisi miring).',
+    'Sisi berhadapan sejajar: AB ∥ DC dan AD ∥ BC.',
+    'Sudut yang berhadapan sama besar: ∠A = ∠C dan ∠B = ∠D (cek dengan “Tampilkan besar sudut”).',
+    'Dua sudut yang berdekatan berjumlah 180°, misalnya ∠A + ∠B = 180°; jumlah keempat sudut 360°.',
+    'Tinggi (t) adalah jarak tegak lurus antara AB dan DC, yaitu ruas garis AE. Tinggi t berbeda dengan sisi miring b.'
+  ],
+
+  geom(s) {
+    const { a, t, g } = s, b = Math.hypot(g, t);
+    return {
+      V: { A: [g, 0], B: [g + a, 0], C: [a, t], D: [0, t] }, order: 'ABCD',
+      sides: [['AB', a, 0, 'a'], ['BC', b, 1, 'b'], ['CD', a, 0, 'a'], ['DA', b, 1, 'b']]
+    };
+  },
+  /* tambahan pada gambar "Kenali Bangunnya": tinggi AE */
+  extras(svg, P, U, s) {
+    const A = P(s.g, 0), E = P(s.g, s.t), D = P(0, s.t), C = P(s.a, s.t);
+    S('polygon', { points: pts([A, E, D]), fill: '#F7932F' }, svg);
+    dashed(svg, A, E); rightAngle(svg, E, A, C);
+    label(svg, [E[0], E[1] - 16], 'E', { 'font-size': 17 });
+    label(svg, [A[0] + 10, (A[1] + E[1]) / 2], 't = ' + s.t, { 'font-size': 14, 'text-anchor': 'start', fill: '#7a2e00' });
+  },
+
+  /* Gambar alur (Tampilan 1): langkah animasi yang dijadikan gambar, sesuai PDF */
+  luasFlow: [0,1,3],
+
+  /* ---------- LUAS (potong-tempel menjadi persegi panjang) ---------- */
+  luas(s, W, H) {
+    const { a, t, g } = s, m = makeMap(-1.4, g + a + 1.6, -1.4, t + 1.4, W, H, 6, 52), P = m.P, U = m.U;
+    const A = P(g, 0), B = P(g + a, 0), C = P(a, t), D = P(0, t), E = P(g, t), E2 = P(g + a, t), ce = centroid([A, B, C, D]), b = Math.hypot(g, t);
+    const body = { pts: [A, B, C, E], names: ['A', 'B', 'C', 'E'], fill: '#FFBE8A', stroke: '#7a2e00' };
+    const tri = { pts: [A, E, D], names: ['A', 'E', 'D'], fill: '#F7932F', stroke: '#7a2e00' };
+    const cut = mv(-0.5 * U, 0), moved = mv(a * U, 0);
+    return pieceScene({
+      N: 3, W: W, H: H, dur: [0, 1100, 2100, 1000], pieces: [body, tri],
+      poses: [[I0, I0], [I0, cut], [I0, moved], [I0, moved]],
+      over0(svg) {
+        dashed(svg, A, E, '#7a2e00'); rightAngle(svg, E, A, C);
+        [['A', A], ['B', B], ['C', C], ['D', D]].forEach(v => label(svg, outward(v[1], ce, 17), v[0], { 'font-size': 16 }));
+        label(svg, [E[0], E[1] - 16], 'E', { 'font-size': 16 });
+        dim(svg, A, B, 'a = ' + a, ce, SIDEC[0]);
+        dim(svg, D, A, 'b ' + eq(b) + ' ' + fmt(b), ce, SIDEC[1], 14);
+        label(svg, [A[0] + 10, (A[1] + E[1]) / 2], 't = ' + t, { 'font-size': 14, 'text-anchor': 'start', fill: '#7a2e00' });
+      },
+      overStep(svg, step) {
+        if (step === 1) label(svg, [E[0] - 6, E[1] - 34], '✂ potong pada AE', { 'font-size': 15, fill: '#c62828' });
+        if (step === 2) label(svg, [(D[0] + E2[0]) / 2, E[1] - 34], 'segitiga AED digeser ke kanan sejauh a', { 'font-size': 14, fill: '#7a2e00' });
+      },
+      overFinal(g2) {
+        S('polygon', { points: pts([A, B, E2, E]), fill: 'none', stroke: '#5b1f00', 'stroke-width': 3.5, 'stroke-dasharray': '9 5' }, g2);
+        const cr = centroid([A, B, E2, E]);
+        label(g2, outward(A, cr, 18), 'A', { 'font-size': 16 });
+        label(g2, outward(B, cr, 22), 'B (A)', { 'font-size': 16 });
+        label(g2, outward(E, cr, 18), 'E', { 'font-size': 16 });
+        label(g2, outward(E2, cr, 20), 'E′', { 'font-size': 16 });
+        label(g2, [C[0], C[1] - 18], 'C (D)', { 'font-size': 15 });
+        dim(g2, A, B, 'p = a = ' + a, cr, SIDEC[0], 22);
+        dim(g2, B, E2, 'l = t = ' + t, cr, '#7a2e00', 22);
+        rightAngle(g2, A, B, E); rightAngle(g2, B, A, E2);
+        label(g2, P((g + g + a) / 2, t / 2), 'persegi panjang', { 'font-size': 15, fill: '#5b1f00' });
+      }
+    });
+  },
+  luasTexts(s) {
+    const { a, t, g } = s, b = Math.hypot(g, t);
+    return [
+      `Amati jajargenjang ABCD: alas <b>a</b> = AB = ${a}, sisi miring <b>b</b> = AD = BC ${eq(b)} ${fmt(b)}, dan tinggi <b>t</b> = AE = ${t}. Tinggi t adalah ruas garis putus-putus AE yang tegak lurus terhadap sisi DC. Luas persegi panjang sudah ditemukan, yaitu L = p × l. Jajargenjang ini akan diubah menjadi persegi panjang dengan cara dipotong lalu ditempel.`,
+      'Potong jajargenjang tepat pada ruas garis tinggi AE. Hasilnya: segitiga siku-siku <b>AED</b> (oranye tua) dan bagian sisanya, yaitu segi empat <b>ABCE</b>.',
+      `Geser segitiga AED ke kanan sejauh a = ${a} petak <b>tanpa diputar</b>, sampai sisi AD menempel tepat pada sisi BC. Kedua sisi pasti berimpit karena AD = BC dan AD ∥ BC.`,
+      `Terbentuk persegi panjang <b>ABE′E</b>. Tidak ada bagian yang dibuang atau ditambahkan, sehingga luasnya sama dengan luas jajargenjang ABCD. Panjangnya p = AB = <b>a</b> = ${a} dan lebarnya l = AE = <b>t</b> = ${t}. Maka L = p × l = a × t = ${a} × ${t} = <b>${a * t} petak</b>.`
+    ];
+  },
+  luasBox(s) {
+    const { a, t } = s;
+    return `<div class="ftitle">Rumus Luas Jajargenjang</div><div class="formula">L = a × t</div>
+  <p class="ex"><b>Contoh:</b> a = ${a}, t = ${t} → L = ${a} × ${t} = <b>${a * t} petak persegi</b>.</p>`;
+  },
+
+  /* ---------- KELILING ---------- */
+  kel3(s) {
+    const { a, t, g } = s, b = Math.hypot(g, t), K = 2 * (a + b);
+    return `Ukur tali dengan penggaris: AB + BC + CD + DA = ${a} + ${fmt(b)} + ${a} + ${fmt(b)} ${eq(K)} <b>${fmt(K)} petak</b>. Karena AB = CD = a dan BC = DA = b (warna sama), maka K = a + b + a + b = (a + b) + (a + b) = <b>2 × (a + b)</b>. Untuk keliling dipakai sisi miring b, bukan tinggi t.`;
+  },
+  kelBox(s) {
+    const { a, t, g } = s, b = Math.hypot(g, t), K = 2 * (a + b);
+    return `<div class="ftitle">Rumus Keliling Jajargenjang</div><div class="formula">K = 2 × (a + b)</div>
+  <p class="ex"><b>Contoh:</b> K = 2 × (${a} + ${fmt(b)}) ${eq(K)} <b>${fmt(K)} satuan panjang</b>.</p>`;
+  },
+
+  quiz() {
+    const a = rnd(6, 14), t = rnd(3, 8), b = t + rnd(1, 4);
+    return {
+      q: `Sebuah jajargenjang memiliki alas ${a} cm, sisi miring ${b} cm, dan tinggi ${t} cm. Berapa luas dan kelilingnya?`,
+      L: a * t, K: 2 * (a + b),
+      sol: `L = a × t = ${a} × ${t} = ${a * t} cm²<br>K = 2 × (a + b) = 2 × (${a} + ${b}) = ${2 * (a + b)} cm`
+    };
+  }
+};
+
+/* TRAPESIUM (sama kaki)
+   a    = sisi sejajar bawah  = AB
+   b    = sisi sejajar atas   = DC
+   kaki = sisi miring         = BC = DA
+   t    = tinggi
+   x    = titik kaki garis tinggi t, yaitu titik pada sisi AB tempat garis tinggi
+          dari D jatuh tegak lurus (ditulis tepat di bawah garis tinggi t, sesuai PDF) */
+SHAPES.tr = {
+  id: 'tr', name: 'Trapesium',
+  title: [['Trapesium', '#7A8F3A']],
+  head: '#9A55D6', light: '#bcd2ff', fill: '#1565F5',
+  coverSvg: '<svg viewBox="0 0 230 150"><polygon points="34,128 90,30 166,30 214,128" fill="#4A3170" stroke="#000" stroke-width="1.5"/></svg>',
+  params: [
+    { k: 'a', label: 'Sisi sejajar bawah a (AB)', min: 4, max: 8, v: 6 },
+    { k: 'b', label: 'Sisi sejajar atas b (DC)', min: 1, max: s => s.a - 1, v: 3 },
+    { k: 't', label: 'Tinggi t', min: 2, max: 4, v: 3 }
+  ],
+  fix(s) { if (s.b > s.a - 1) s.b = s.a - 1; },
+
+  intro: 'Trapesium adalah segi empat yang memiliki tepat sepasang sisi yang sejajar. Di media ini digunakan <b>trapesium sama kaki</b>, yaitu trapesium yang kedua kakinya (sisi miring) sama panjang: AD = BC.',
+
+  sifat: [
+    'Sepasang sisi sejajar: AB ∥ DC, dengan sisi sejajar bawah a = AB dan sisi sejajar atas b = DC.',
+    'Pada trapesium sama kaki, kedua kaki sama panjang: AD = BC = kaki.',
+    'Sudut alas sama besar: ∠A = ∠B, dan sudut atas sama besar: ∠C = ∠D.',
+    'Sudut di antara dua sisi sejajar berjumlah 180°: ∠A + ∠D = 180° dan ∠B + ∠C = 180°.',
+    'Tinggi (t) adalah jarak tegak lurus antara kedua sisi sejajar AB dan DC.'
+  ],
+
+  geom(s) {
+    const { a, b, t } = s, k = (a - b) / 2, c = Math.hypot(k, t);
+    return {
+      V: { A: [0, 0], B: [a, 0], C: [k + b, t], D: [k, t] }, order: 'ABCD',
+      sides: [['AB', a, 0, 'a'], ['BC', c, 1, 'kaki'], ['CD', b, 2, 'b'], ['DA', c, 1, 'kaki']]
+    };
+  },
+  extras(svg, P, U, s) {
+    const k = (s.a - s.b) / 2, D = P(k, s.t), F = P(k, 0), B = P(s.a, 0);
+    dashed(svg, D, F, '#fff'); rightAngle(svg, F, D, B, 11, '#fff');
+    label(svg, [D[0] + 10, (D[1] + F[1]) / 2], 't = ' + s.t, { 'font-size': 14, 'text-anchor': 'start' });
+  },
+
+  /* Gambar alur (Tampilan 1): langkah animasi yang dijadikan gambar, sesuai PDF */
+  luasFlow: [0,1,3],
+
+  /* ---------- LUAS (dua trapesium kongruen menjadi jajargenjang) ---------- */
+  luas(s, W, H) {
+    const { a, b, t } = s, k = (a - b) / 2, X = a + 1.3;
+    const m = makeMap(-0.9, X + a + 0.9, -2.0, t + 1.4, W, H, 6, 48), P = m.P;
+    const A = P(0, 0), B = P(a, 0), C = P(k + b, t), D = P(k, t);
+    const E = P(X, 0), F = P(X + a, 0), G = P(X + k + b, t), Hh = P(X + k, t);
+    const footX = P(k, 0);
+    const T1 = { pts: [A, B, C, D], names: ['A', 'B', 'C', 'D'], fill: '#1565F5', stroke: '#0b2f7a',
+      dims: [[0, 1, 'a = ' + a, 34], [2, 3, 'b = ' + b]], lines: [{ a: D, b: footX, dash: '5 4', color: '#fff', label: 't' }] };
+    const T2 = { pts: [E, F, G, Hh], names: ['E', 'F', 'G', 'H'], fill: '#4C8DFF', stroke: '#0b2f7a',
+      dims: [[0, 1, 'a = ' + a], [2, 3, 'b = ' + b]], lines: [{ a: Hh, b: P(X + k, 0), dash: '5 4', color: '#fff', label: 't' }] };
+    const rot = { dx: 0, dy: 0, rot: 180, fx: 1 }, placed = poseFromMap(T2.pts, 180, 1, G, B);
+    const fA = A, fB = B, fH = P(a + b, 0), fD = D, fC = C, fE = P(k + b + a, t);
+    /* titik x tepat di bawah garis tinggi t (trapesium ABCD) */
+    const drawX = svg => {
+      rightAngle(svg, footX, D, B, 10, '#fff');
+      S('circle', { cx: footX[0], cy: footX[1], r: 3.5, fill: '#0b2f7a', stroke: '#fff', 'stroke-width': 1.5 }, svg);
+      label(svg, [footX[0], footX[1] + 15], 'x', { 'font-size': 16, fill: '#0b2f7a', 'font-style': 'italic' });
+    };
+    const sc = pieceScene({
+      N: 3, W: W, H: H, dur: [0, 1600, 2000, 1000], pieces: [T1, T2],
+      poses: [[I0, I0], [I0, rot], [I0, placed], [I0, placed]],
+      over0(svg) {
+        sc.pieces.forEach(pc => {
+          pc.names.forEach((nm, j) => label(svg, outward(pc.tp[j], pc.tc, 15), nm, { 'font-size': 15 }));
+          pc.dims.forEach(d => dim(svg, pc.tp[d[0]], pc.tp[d[1]], d[2], pc.tc, '#333', d[3] || 12));
+          pc.tl.forEach(L => label(svg, [(L.a[0] + L.b[0]) / 2 + 11, (L.a[1] + L.b[1]) / 2], 't = ' + t, { 'font-size': 13, 'text-anchor': 'start' }));
+        });
+        drawX(svg);
+        label(svg, [(B[0] + E[0]) / 2, P(0, t / 2)[1]], '≅', { 'font-size': 30, fill: '#9A55D6' });
+      },
+      overStep(svg, step) {
+        drawX(svg);
+        if (step === 1) label(svg, [P(X + a / 2, 0)[0], P(0, -1.55)[1]], 'EFGH diputar 180°', { 'font-size': 15, fill: '#9A55D6' });
+        if (step === 2) label(svg, [P(a + b / 2, 0)[0], P(0, -1.55)[1]], 'FG dihimpitkan ke BC', { 'font-size': 15, fill: '#9A55D6' });
+      },
+      overFinal(g2) {
+        S('polygon', { points: pts([fA, fH, fE, fD]), fill: 'none', stroke: '#3a0b6b', 'stroke-width': 3.5, 'stroke-dasharray': '9 5' }, g2);
+        const cr = centroid([fA, fH, fE, fD]);
+        label(g2, outward(fA, cr, 18), 'A', { 'font-size': 16 });
+        label(g2, [fB[0], fB[1] + 20], 'B (G)', { 'font-size': 15 });
+        label(g2, outward(fH, cr, 18), 'H', { 'font-size': 16 });
+        label(g2, outward(fD, cr, 18), 'D', { 'font-size': 16 });
+        label(g2, [fC[0], fC[1] - 18], 'C (F)', { 'font-size': 15 });
+        label(g2, outward(fE, cr, 18), 'E', { 'font-size': 16 });
+        dim(g2, fA, fB, 'a', cr, SIDEC[0], 36);
+        dim(g2, fB, fH, 'b', cr, SIDEC[2], 36);
+        dim(g2, fA, fH, 'alas AH = a + b = ' + (a + b), cr, '#3a0b6b', 62);
+        dim(g2, fD, fC, 'b', cr, SIDEC[2], 12);
+        dim(g2, fC, fE, 'a', cr, SIDEC[0], 12);
+        dashed(g2, fD, footX, '#fff');
+        label(g2, [fD[0] + 10, (fD[1] + footX[1]) / 2], 't = ' + t, { 'font-size': 14, 'text-anchor': 'start' });
+        drawX(g2);
+      }
+    });
+    return sc;
+  },
+  luasTexts(s) {
+    const { a, b, t } = s;
+    return [
+      `Siapkan <b>dua trapesium sama kaki yang kongruen</b> (sama bentuk dan sama ukuran): ABCD dan EFGH. Sisi sejajar bawah a = AB = EF = ${a}, sisi sejajar atas b = DC = HG = ${b}, dan tinggi t = ${t}. Tinggi t adalah garis putus-putus putih yang ditarik dari titik D tegak lurus ke sisi AB. Garis tinggi t jatuh di titik <b>x</b> (tepat di bawah garis tinggi t), sehingga t = panjang ruas garis dari D ke x. Geser slider: kedua trapesium berubah bersama.`,
+      `Putar trapesium EFGH sebesar <b>180°</b> (setengah putaran). Sekarang sisi HG = b = ${b} ada di bawah dan sisi EF = a = ${a} ada di atas.`,
+      'Geser EFGH sampai sisi miring <b>FG berimpit dengan sisi miring BC</b>: titik G menempel di B dan titik F menempel di C. Kedua sisi pasti berimpit karena kedua trapesium kongruen, sehingga FG = BC. Titik D, C, E terletak pada satu garis lurus karena ∠BCD + ∠GFE = ∠BCD + ∠ABC = 180°. Dengan alasan yang sama, titik A, B, H juga terletak pada satu garis lurus.',
+      `Gabungannya membentuk <b>jajargenjang AHED</b> dengan alas AH = AB + BH = a + b = ${a + b} dan tinggi t = ${t}. Luas jajargenjang sudah ditemukan, yaitu alas × tinggi, sehingga luas AHED = (a + b) × t = ${a + b} × ${t} = ${(a + b) * t}. Jajargenjang AHED tersusun dari 2 trapesium yang sama, jadi luas 1 trapesium = ½ × (a + b) × t = ½ × ${(a + b) * t} = <b>${fmt((a + b) * t / 2)} petak</b>.`
+    ];
+  },
+  luasBox(s) {
+    const { a, b, t } = s;
+    return `<div class="ftitle">Rumus Luas Trapesium</div><div class="formula">L = ½ × (a + b) × t</div>
+  <p class="ex"><b>Contoh:</b> a = ${a}, b = ${b}, t = ${t} → L = ½ × (${a} + ${b}) × ${t} = ½ × ${(a + b) * t} = <b>${fmt((a + b) * t / 2)} petak persegi</b>.</p>`;
+  },
+
+  /* ---------- KELILING ---------- */
+  kel3(s) {
+    const { a, b, t } = s, c = Math.hypot((a - b) / 2, t), K = a + b + 2 * c;
+    return `Ukur tali dengan penggaris: AB + BC + CD + DA = ${a} + ${fmt(c)} + ${b} + ${fmt(c)} ${eq(K)} <b>${fmt(K)} petak</b>. Pada gambar, <b>a</b> = AB (sisi sejajar bawah), <b>b</b> = CD (sisi sejajar atas), dan <b>kaki</b> = BC = DA (dua sisi miring yang sama panjang, warna sama). Maka K = a + kaki + b + kaki = a + b + (kaki + kaki) = <b>a + b + 2 × kaki</b>.`;
+  },
+  kelBox(s) {
+    const { a, b, t } = s, c = Math.hypot((a - b) / 2, t), K = a + b + 2 * c;
+    return `<div class="ftitle">Rumus Keliling Trapesium Sama Kaki</div><div class="formula">K = a + b + 2 × kaki</div>
+  <p class="ex"><b>Contoh:</b> a = ${a}, b = ${b}, kaki ${eq(c)} ${fmt(c)} → K = ${a} + ${b} + 2 × ${fmt(c)} ${eq(K)} <b>${fmt(K)} satuan panjang</b>.</p>`;
+  },
+
+  quiz() {
+    const tr = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13]]), b = rnd(4, 10), a = b + 2 * tr[0], t = tr[1], c = tr[2];
+    return {
+      q: `Sebuah trapesium sama kaki memiliki sisi sejajar ${a} cm dan ${b} cm, tinggi ${t} cm, dan panjang kaki ${c} cm. Berapa luas dan kelilingnya?`,
+      L: (a + b) * t / 2, K: a + b + 2 * c,
+      sol: `L = ½ × (a + b) × t = ½ × (${a} + ${b}) × ${t} = ${fmt((a + b) * t / 2)} cm²<br>K = a + b + 2 × kaki = ${a} + ${b} + 2 × ${c} = ${a + b + 2 * c} cm`
+    };
+  }
+};
+
+/* BELAH KETUPAT */
+SHAPES.bk = {
+  id: 'bk', name: 'Belah Ketupat',
+  title: [['Belah ', '#F58DA2'], ['Ketupat', '#7A8F3A']],
+  head: '#E5506A', light: '#f5bcc7', fill: '#D23A55',
+  coverSvg: '<svg viewBox="0 0 230 150"><polygon points="115,14 172,75 115,136 58,75" fill="#D23A55" stroke="#000" stroke-width="1.5"/></svg>',
+  params: [
+    { k: 'd1', label: 'Diagonal d₁ (AC)', min: 4, max: 8, v: 6 },
+    { k: 'd2', label: 'Diagonal d₂ (BD)', min: 2, max: 6, v: 4 }
+  ],
+
+  intro: 'Belah ketupat adalah segi empat yang keempat sisinya sama panjang dan sisi-sisi berhadapannya sejajar, tetapi sudutnya tidak harus siku-siku.',
+
+  sifat: [
+    'Keempat sisinya sama panjang: AB = BC = CD = DA = s.',
+    'Sisi berhadapan sejajar: AB ∥ DC dan AD ∥ BC.',
+    'Diagonal AC = d₁ dan BD = d₂ berpotongan tegak lurus di titik O dan saling membagi dua sama panjang (AO = OC dan BO = OD).',
+    'Sudut berhadapan sama besar: ∠A = ∠C dan ∠B = ∠D; jumlah keempat sudut 360°.',
+    'Jika d₁ = d₂, belah ketupat menjadi bujur sangkar.'
+  ],
+
+  geom(s) {
+    const h1 = s.d1 / 2, h2 = s.d2 / 2, c = Math.hypot(h1, h2);
+    return {
+      V: { A: [-h1, 0], B: [0, h2], C: [h1, 0], D: [0, -h2] }, order: 'ABCD',
+      sides: [['AB', c, 0, 's'], ['BC', c, 0, 's'], ['CD', c, 0, 's'], ['DA', c, 0, 's']]
+    };
+  },
+  extras(svg, P, U, s) {
+    const h1 = s.d1 / 2, h2 = s.d2 / 2, A = P(-h1, 0), C = P(h1, 0), B = P(0, h2), D = P(0, -h2), O = P(0, 0);
+    line(svg, A, C, { stroke: '#F2C200', 'stroke-width': 3 });
+    line(svg, B, D, { stroke: '#8fd3f7', 'stroke-width': 3 });
+    rightAngle(svg, O, C, B, 11, '#fff');
+    label(svg, [O[0] - 12, O[1] + 14], 'O', { 'font-size': 15 });
+    label(svg, [P(-h1 / 2, 0)[0], O[1] - 13], 'd₁ = ' + s.d1, { 'font-size': 13 });
+    label(svg, [O[0] + 8, P(0, -h2 / 2)[1]], 'd₂ = ' + s.d2, { 'font-size': 13, 'text-anchor': 'start' });
+  },
+
+  /* Gambar alur (Tampilan 1): langkah animasi yang dijadikan gambar, sesuai PDF */
+  luasFlow: [0,1,4],
+
+  /* ---------- LUAS (potong menjadi 3 segitiga, susun menjadi persegi panjang) ---------- */
+  luas(s, W, H) {
+    const { d1, d2 } = s, h1 = d1 / 2, h2 = d2 / 2;
+    const m = makeMap(-h1 - 1.5, h1 + 1.5, -h2 - 1.3, h2 + 1.5, W, H, 6, 48), P = m.P, U = m.U;
+    const A = P(-h1, 0), C = P(h1, 0), B = P(0, h2), D = P(0, -h2), O = P(0, 0), Y = '#F2C200', BL = '#8fd3f7';
+    const bot = { pts: [A, C, D], names: ['A', 'C', 'D'], fill: '#D23A55', stroke: '#7d1428', edges: [Y, null, null], lines: [{ a: O, b: D, color: BL, w: 3 }] };
+    const aob = { pts: [A, O, B], names: ['A', 'O', 'B'], fill: '#D23A55', stroke: '#7d1428', edges: [Y, BL, null] };
+    const boc = { pts: [B, O, C], names: ['B', 'O', 'C'], fill: '#D23A55', stroke: '#7d1428', edges: [BL, Y, null] };
+    const lL = mv(-10, -14), lR = mv(10, -14), fA = mv(h1 * U, h2 * U), fC = mv(-h1 * U, h2 * U);
+    return pieceScene({
+      N: 4, W: W, H: H, dur: [0, 1000, 1800, 1800, 1000], pieces: [bot, aob, boc],
+      poses: [[I0, I0, I0], [I0, lL, lR], [I0, fA, lR], [I0, fA, fC], [I0, fA, fC]],
+      over0(svg) {
+        [['A', A], ['B', B], ['C', C], ['D', D]].forEach(v => label(svg, outward(v[1], O, 17), v[0], { 'font-size': 16 }));
+        rightAngle(svg, O, C, B, 11, '#fff');
+        label(svg, [O[0] - 12, O[1] + 14], 'O', { 'font-size': 15 });
+        label(svg, [P(h1 / 2, 0)[0], O[1] - 13], 'd₁ = ' + d1, { 'font-size': 14 });
+        label(svg, [O[0] + 8, P(0, h2 / 2)[1]], 'd₂ = ' + d2, { 'font-size': 14, 'text-anchor': 'start' });
+      },
+      overStep(svg, step) {
+        if (step === 1) label(svg, [O[0], P(0, h2 + 0.95)[1]], '✂ dipotong menjadi 3 bagian', { 'font-size': 15, fill: '#c62828' });
+      },
+      overFinal(g2) {
+        const TL = P(-h1, 0), TR = P(h1, 0), BLp = P(-h1, -h2), BR = P(h1, -h2), cr = P(0, -h2 / 2);
+        S('polygon', { points: pts([TL, TR, BR, BLp]), fill: 'none', stroke: '#4a0010', 'stroke-width': 3.5, 'stroke-dasharray': '9 5' }, g2);
+        label(g2, outward(TL, cr, 22), 'A (B)', { 'font-size': 15 });
+        label(g2, outward(TR, cr, 22), 'C (B)', { 'font-size': 15 });
+        label(g2, outward(BLp, cr, 18), 'O', { 'font-size': 15 });
+        label(g2, outward(BR, cr, 18), 'O', { 'font-size': 15 });
+        label(g2, [D[0], D[1] + 20], 'D (A)(C)', { 'font-size': 15 });
+        dim(g2, TL, TR, 'p = d₁ = ' + d1, cr, '#4a0010', 26);
+        dim(g2, TR, BR, 'l = ½ × d₂ = ' + fmt(h2), cr, '#4a0010', 22);
+      }
+    });
+  },
+  luasTexts(s) {
+    const { d1, d2 } = s, h1 = d1 / 2, h2 = d2 / 2;
+    return [
+      `Belah ketupat ABCD punya dua diagonal: AC = <b>d₁</b> = ${d1} (kuning) dan BD = <b>d₂</b> = ${d2} (biru). Keduanya berpotongan tegak lurus di titik O dan saling membagi dua sama panjang: AO = OC = ${fmt(h1)} dan BO = OD = ${fmt(h2)}.`,
+      'Potong belah ketupat menjadi tiga bagian: segitiga <b>ACD</b> (bawah), segitiga <b>AOB</b>, dan segitiga <b>BOC</b> (dua bagian atas). Pemotongan dilakukan pada diagonal AC dan pada ruas garis OB.',
+      'Geser segitiga AOB ke kanan bawah <b>tanpa diputar</b>, sehingga sisi AB berimpit dengan sisi DC (titik A ke D, titik B ke C). Kedua sisi pasti berimpit karena AB = DC dan AB ∥ DC.',
+      'Geser segitiga BOC ke kiri bawah <b>tanpa diputar</b>, sehingga sisi BC berimpit dengan sisi AD (titik B ke A, titik C ke D). Kedua sisi pasti berimpit karena BC = AD dan BC ∥ AD.',
+      `Ketiga bagian membentuk <b>persegi panjang</b> yang luasnya sama dengan belah ketupat semula (tidak ada bagian yang dibuang atau ditambahkan). Panjangnya p = AC = d₁ = ${d1} dan lebarnya l = OD = ½ × d₂ = ${fmt(h2)}. Maka L = p × l = d₁ × (½ × d₂) = ½ × d₁ × d₂ = ½ × ${d1} × ${d2} = <b>${fmt(d1 * d2 / 2)} petak</b>.`
+    ];
+  },
+  luasBox(s) {
+    const { d1, d2 } = s;
+    return `<div class="ftitle">Rumus Luas Belah Ketupat</div><div class="formula">L = ½ × d₁ × d₂</div>
+  <p class="ex"><b>Contoh:</b> d₁ = ${d1}, d₂ = ${d2} → L = ½ × ${d1} × ${d2} = <b>${fmt(d1 * d2 / 2)} petak persegi</b>.</p>`;
+  },
+
+  /* ---------- KELILING ---------- */
+  kel3(s) {
+    const c = Math.hypot(s.d1 / 2, s.d2 / 2);
+    return `Ukur tali dengan penggaris: AB + BC + CD + DA = ${fmt(c)} + ${fmt(c)} + ${fmt(c)} + ${fmt(c)} ${eq(4 * c)} <b>${fmt(4 * c)} petak</b>. Karena keempat sisi belah ketupat sama panjang, AB = BC = CD = DA = s (semua berwarna sama), maka K = s + s + s + s = <b>4 × s</b>.`;
+  },
+  kelBox(s) {
+    const c = Math.hypot(s.d1 / 2, s.d2 / 2);
+    return `<div class="ftitle">Rumus Keliling Belah Ketupat</div><div class="formula">K = 4 × s</div>
+  <p class="ex"><b>Contoh:</b> s ${eq(c)} ${fmt(c)} → K = 4 × ${fmt(c)} ${eq(4 * c)} <b>${fmt(4 * c)} satuan panjang</b>.</p>`;
+  },
+
+  quiz() {
+    const tr = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]]), d1 = 2 * tr[0], d2 = 2 * tr[1], c = tr[2];
+    return {
+      q: `Sebuah belah ketupat memiliki diagonal ${d1} cm dan ${d2} cm, serta panjang sisi ${c} cm. Berapa luas dan kelilingnya?`,
+      L: d1 * d2 / 2, K: 4 * c,
+      sol: `L = ½ × d₁ × d₂ = ½ × ${d1} × ${d2} = ${d1 * d2 / 2} cm²<br>K = 4 × s = 4 × ${c} = ${4 * c} cm`
+    };
+  }
+};
+
+/* LAYANG-LAYANG */
+SHAPES.ll = {
+  id: 'll', name: 'Layang-Layang',
+  title: [['Layang-', '#F58DA2'], ['Layang', '#7A8F3A']],
+  head: '#E0A000', light: '#fff0a0', fill: '#FDDC2B',
+  coverSvg: '<svg viewBox="0 0 230 150"><polygon points="40,75 100,24 200,75 100,126" fill="#FDDD2C" stroke="#000" stroke-width="1.5"/></svg>',
+  params: [
+    { k: 'd1', label: 'Diagonal d₁ (AC)', min: 4, max: 9, v: 6 },
+    { k: 'd2', label: 'Diagonal d₂ (DB)', min: 2, max: 6, v: 4 },
+    { k: 'x', label: 'Panjang AO', min: 1, max: s => s.d1 - 1, v: 2 }
+  ],
+  fix(s) { if (s.x > s.d1 - 1) s.x = s.d1 - 1; },
+
+  intro: 'Layang-layang adalah segi empat yang memiliki dua pasang sisi berdekatan yang sama panjang.',
+
+  sifat: [
+    'Dua pasang sisi berdekatan sama panjang: AB = AD = s₁ dan BC = CD = s₂.',
+    'Diagonal AC = d₁ adalah sumbu simetri dan tegak lurus dengan diagonal DB = d₂ di titik O.',
+    'Diagonal AC membagi DB sama panjang: DO = OB = ½ × d₂.',
+    'Sepasang sudut yang berhadapan sama besar: ∠B = ∠D; jumlah keempat sudut 360°.',
+    'Jika O tepat di tengah AC (AO = ½ × d₁), layang-layang menjadi belah ketupat.'
+  ],
+
+  geom(s) {
+    const { d1, d2, x } = s, h = d2 / 2, s1 = Math.hypot(x, h), s2 = Math.hypot(d1 - x, h);
+    return {
+      V: { A: [0, 0], B: [x, -h], C: [d1, 0], D: [x, h] }, order: 'ABCD',
+      sides: [['AB', s1, 0, 's₁'], ['BC', s2, 1, 's₂'], ['CD', s2, 1, 's₂'], ['DA', s1, 0, 's₁']]
+    };
+  },
+  extras(svg, P, U, s) {
+    const h = s.d2 / 2, A = P(0, 0), C = P(s.d1, 0), D = P(s.x, h), B = P(s.x, -h), O = P(s.x, 0);
+    line(svg, A, C, { stroke: '#2E9E44', 'stroke-width': 3 });
+    line(svg, D, B, { stroke: '#1E6FD9', 'stroke-width': 3 });
+    rightAngle(svg, O, C, D, 11);
+    label(svg, [O[0] - 12, O[1] + 14], 'O', { 'font-size': 15 });
+    label(svg, [P((s.x + s.d1) / 2, 0)[0], O[1] - 13], 'd₁ = ' + s.d1, { 'font-size': 13 });
+    label(svg, [O[0] + 8, P(0, -h / 2)[1]], 'd₂ = ' + s.d2, { 'font-size': 13, 'text-anchor': 'start' });
+  },
+
+  /* Gambar alur (Tampilan 1): langkah animasi yang dijadikan gambar, sesuai PDF */
+  luasFlow: [0,1,2,5],
+
+  /* ---------- LUAS (potong menjadi 3 segitiga, susun menjadi persegi panjang) ---------- */
+  luas(s, W, H) {
+    const { d1, d2, x } = s, h = d2 / 2;
+    const m = makeMap(-1.4, d1 + 1.4, -h - 1.4, h + 1.6, W, H, 6, 48), P = m.P;
+    const A = P(0, 0), O = P(x, 0), C = P(d1, 0), D = P(x, h), B = P(x, -h), GR = '#2E9E44', BL = '#1E6FD9';
+    const abc = { pts: [A, B, C], names: ['A', 'B', 'C'], fill: '#FDDC2B', stroke: '#7a5f00', edges: [null, null, GR], lines: [{ a: O, b: B, color: BL, w: 3 }] };
+    const aod = { pts: [A, O, D], names: ['A', 'O', 'D'], fill: '#FDDC2B', stroke: '#7a5f00', edges: [GR, BL, null] };
+    const cod = { pts: [C, O, D], names: ['C', 'O', 'D'], fill: '#FDDC2B', stroke: '#7a5f00', edges: [GR, BL, null] };
+    const up = mv(0, -14), uL = mv(-10, -14), uR = mv(10, -14);
+    const aF = poseFromMap(aod.pts, 0, -1, O, P(0, -h)), cF = poseFromMap(cod.pts, 0, -1, O, P(d1, -h));
+    return pieceScene({
+      N: 5, W: W, H: H, dur: [0, 1000, 1000, 2000, 2000, 1000], pieces: [abc, aod, cod],
+      poses: [[I0, I0, I0], [I0, up, up], [I0, uL, uR], [I0, aF, uR], [I0, aF, cF], [I0, aF, cF]],
+      over0(svg) {
+        [['A', A], ['B', B], ['C', C], ['D', D]].forEach(v => label(svg, outward(v[1], O, 17), v[0], { 'font-size': 16 }));
+        rightAngle(svg, O, C, D, 11);
+        label(svg, [O[0] - 12, O[1] + 14], 'O', { 'font-size': 15 });
+        label(svg, [P((x + d1) / 2, 0)[0], O[1] - 13], 'd₁ = ' + d1, { 'font-size': 14 });
+        label(svg, [O[0] + 8, P(0, h / 2)[1]], 'd₂ = ' + d2, { 'font-size': 14, 'text-anchor': 'start' });
+        const c0 = centroid([A, B, C, D]);
+        dim(svg, A, D, 's₁', c0, SIDEC[0], 10); dim(svg, A, B, 's₁', c0, SIDEC[0], 10);
+        dim(svg, D, C, 's₂', c0, SIDEC[1], 10); dim(svg, B, C, 's₂', c0, SIDEC[1], 10);
+      },
+      overStep(svg, step) {
+        const at = [P(d1 / 2, 0)[0], P(0, h + 1.05)[1]];
+        if (step === 1) label(svg, at, '✂ potong pada AC', { 'font-size': 15, fill: '#c62828' });
+        if (step === 2) label(svg, at, '✂ potong pada DO', { 'font-size': 15, fill: '#c62828' });
+        if (step === 3) label(svg, at, 'segitiga AOD dibalik lalu ditempel pada AB', { 'font-size': 14, fill: '#7a5f00' });
+        if (step === 4) label(svg, at, 'segitiga COD dibalik lalu ditempel pada CB', { 'font-size': 14, fill: '#7a5f00' });
+      },
+      overFinal(g2) {
+        const TL = P(0, 0), TR = P(d1, 0), BLp = P(0, -h), BR = P(d1, -h), cr = P(d1 / 2, -h / 2);
+        S('polygon', { points: pts([TL, TR, BR, BLp]), fill: 'none', stroke: '#4a3a00', 'stroke-width': 3.5, 'stroke-dasharray': '9 5' }, g2);
+        label(g2, outward(TL, cr, 22), 'A (D)', { 'font-size': 15 });
+        label(g2, outward(TR, cr, 22), 'C (D)', { 'font-size': 15 });
+        label(g2, outward(BLp, cr, 18), 'O', { 'font-size': 15 });
+        label(g2, outward(BR, cr, 18), 'O', { 'font-size': 15 });
+        label(g2, [B[0], B[1] + 20], 'B (A)(C)', { 'font-size': 15 });
+        dim(g2, TL, TR, 'p = d₁ = ' + d1, cr, '#4a3a00', 26);
+        dim(g2, TR, BR, 'l = ½ × d₂ = ' + fmt(h), cr, '#4a3a00', 22);
+      }
+    });
+  },
+  luasTexts(s) {
+    const { d1, d2 } = s, h = d2 / 2;
+    return [
+      `Layang-layang ABCD memiliki diagonal mendatar AC = <b>d₁</b> = ${d1} (hijau) dan diagonal tegak DB = <b>d₂</b> = ${d2} (biru) yang berpotongan tegak lurus di titik O. AC adalah sumbu simetri, sehingga DO = OB = ½ × d₂ = ${fmt(h)}.`,
+      'Potong mendatar tepat pada diagonal AC. Hasilnya bagian atas, yaitu segitiga <b>ADC</b>, dan bagian bawah, yaitu segitiga <b>ABC</b>. Keduanya sama besar karena AC adalah sumbu simetri.',
+      'Potong segitiga ADC tepat pada ruas garis DO, sehingga terbentuk dua segitiga siku-siku: <b>AOD</b> (kiri) dan <b>COD</b> (kanan).',
+      'Balik segitiga AOD seperti membalik selembar kertas (dicerminkan terhadap garis tegak), lalu tempelkan sisi AD pada sisi AB: titik D menempel di A dan titik A menempel di B. Kedua sisi pasti berimpit karena AD = AB = s₁.',
+      'Balik segitiga COD dengan cara yang sama, lalu tempelkan sisi CD pada sisi CB: titik D menempel di C dan titik C menempel di B. Kedua sisi pasti berimpit karena CD = CB = s₂.',
+      `Terbentuk <b>persegi panjang</b> utuh tanpa ada bagian yang dibuang atau ditambahkan. Panjangnya p = AC = d₁ = ${d1} dan lebarnya l = OB = ½ × d₂ = ${fmt(h)}. Maka L = p × l = d₁ × (½ × d₂) = ½ × d₁ × d₂ = ½ × ${d1} × ${d2} = <b>${fmt(d1 * d2 / 2)} petak</b>.`
+    ];
+  },
+  luasBox(s) {
+    const { d1, d2 } = s;
+    return `<div class="ftitle">Rumus Luas Layang-Layang</div><div class="formula">L = ½ × d₁ × d₂</div>
+  <p class="ex"><b>Contoh:</b> d₁ = ${d1}, d₂ = ${d2} → L = ½ × ${d1} × ${d2} = <b>${fmt(d1 * d2 / 2)} petak persegi</b>.</p>`;
+  },
+
+  /* ---------- KELILING ---------- */
+  kel3(s) {
+    const g = this.geom(s), s1 = g.sides[0][1], s2 = g.sides[1][1], K = 2 * (s1 + s2);
+    return `Ukur tali dengan penggaris: AB + BC + CD + DA = ${fmt(s1)} + ${fmt(s2)} + ${fmt(s2)} + ${fmt(s1)} ${eq(K)} <b>${fmt(K)} petak</b>. Karena AB = DA = s₁ dan BC = CD = s₂ (warna sama), maka K = s₁ + s₂ + s₂ + s₁ = (s₁ + s₂) + (s₁ + s₂) = <b>2 × (s₁ + s₂)</b>.`;
+  },
+  kelBox(s) {
+    const g = this.geom(s), s1 = g.sides[0][1], s2 = g.sides[1][1], K = 2 * (s1 + s2);
+    return `<div class="ftitle">Rumus Keliling Layang-Layang</div><div class="formula">K = 2 × (s₁ + s₂)</div>
+  <p class="ex"><b>Contoh:</b> K = 2 × (${fmt(s1)} + ${fmt(s2)}) ${eq(K)} <b>${fmt(K)} satuan panjang</b>.</p>`;
+  },
+
+  quiz() {
+    const o = pick([[21, 24, 13, 20], [25, 24, 15, 20], [21, 16, 10, 17], [28, 30, 17, 25]]);
+    return {
+      q: `Sebuah layang-layang memiliki diagonal ${o[0]} cm dan ${o[1]} cm. Panjang sisinya ${o[2]} cm dan ${o[3]} cm. Berapa luas dan kelilingnya?`,
+      L: o[0] * o[1] / 2, K: 2 * (o[2] + o[3]),
+      sol: `L = ½ × d₁ × d₂ = ½ × ${o[0]} × ${o[1]} = ${o[0] * o[1] / 2} cm²<br>K = 2 × (s₁ + s₂) = 2 × (${o[2]} + ${o[3]}) = ${2 * (o[2] + o[3])} cm`
+    };
+  }
+};
+
+/* APP – navigasi, halaman Beranda / Bangun / Ringkasan, kontrol animasi */
+const ORDER = ['pp', 'bs', 'jg', 'tr', 'bk', 'll'];
+const view = document.getElementById('view'), nav = document.getElementById('nav');
+const FOOT = 'Media Pembelajaran Interaktif · Kelompok 1';
+
+/* ---------- Navigasi ---------- */
+function coverHTML(sh) {
+  return `<div class="cover" data-go="${sh.id}"><div class="ctitle outline">${sh.name}</div><div class="sky"><span class="chick">🐤</span><div class="board">${sh.coverSvg}</div></div></div>`;
+}
+function buildNav(cur) {
+  nav.innerHTML = '<span class="brand">📐 Bangun Datar</span>' +
+    [['home', 'Beranda'], ...ORDER.map(id => [id, SHAPES[id].name]), ['sum', 'Ringkasan']]
+      .map(([id, n]) => `<button data-go="${id}" class="${id === cur ? 'on' : ''}">${n}</button>`).join('');
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+function go(id) { location.hash = id; }
+window.addEventListener('hashchange', route);
+function route() {
+  const id = (location.hash || '#home').slice(1);
+  buildNav(id); window.scrollTo(0, 0);
+  if (SHAPES[id]) showShape(id); else if (id === 'sum') showSummary(); else showHome();
+}
+
+/* ---------- Beranda ---------- */
+function showHome() {
+  document.documentElement.style.setProperty('--head', '#7E9A3A');
+  view.innerHTML = `<div class="wood"><div class="leaves"></div>
+  <div class="hero"><span class="deco" style="left:4%;top:10px">🖍️</span><span class="deco" style="right:5%;top:0">🧮</span>
+   <h1 class="outline">Bangun Datar Segi Empat</h1>
+   <div class="sub">Membuktikan dan menemukan rumus <b>luas</b> serta <b>keliling</b> lewat percobaan</div>
+   <div class="kelb">Kelompok 1</div></div>
+  <div class="covers">${ORDER.map(id => coverHTML(SHAPES[id])).join('')}</div>
+  <div class="flowhome"><div class="card"><h2 class="sec">Alur Belajar</h2>
+   <p>Pelajari bangun secara berurutan, karena setiap penemuan rumus memakai penemuan sebelumnya:</p>
+   <div class="chain"><span>Persegi panjang<br><small>hitung petak per kolom</small></span><em>→</em><span>Bujur sangkar<br><small>p = l = s</small></span><em>→</em><span>Jajargenjang<br><small>potong-tempel jadi persegi panjang</small></span><em>→</em><span>Trapesium<br><small>2 trapesium jadi jajargenjang</small></span><em>→</em><span>Belah ketupat &amp; Layang-layang<br><small>potong-tempel jadi persegi panjang</small></span></div>
+   <p>Di setiap bangun: <b>geser slider</b> untuk mengubah bentuk, tekan <b>“Langkah berikutnya”</b> atau <b>“Putar semua”</b> untuk melihat animasi penemuan rumus, lalu uji pemahaman di bagian <b>Ayo Berlatih</b>. Klik salah satu sampul di atas untuk mulai.</p></div></div>
+  <footer>${FOOT}</footer></div>`;
+}
+
+/* ---------- Ringkasan ---------- */
+function showSummary() {
+  document.documentElement.style.setProperty('--head', '#7E9A3A');
+  const rows = [
+    ['Persegi panjang', 'Menghitung petak satuan per kolom: banyaknya kolom (p) × banyaknya baris (l).', 'L = p × l', 'K = 2 × (p + l)'],
+    ['Bujur sangkar', 'Menghitung petak satuan per kolom: banyaknya kolom (s) × banyaknya baris (s).', 'L = s × s', 'K = 4 × s'],
+    ['Jajargenjang', 'Potong segitiga AED, geser ke kanan → persegi panjang dengan p = a dan l = t.', 'L = a × t', 'K = 2 × (a + b)'],
+    ['Trapesium sama kaki', '2 trapesium kongruen → jajargenjang dengan alas (a + b) dan tinggi t, lalu dibagi 2.', 'L = ½ × (a + b) × t', 'K = a + b + 2 × kaki'],
+    ['Belah ketupat', 'Potong menjadi 3 segitiga, geser → persegi panjang dengan p = d₁ dan l = ½ × d₂.', 'L = ½ × d₁ × d₂', 'K = 4 × s'],
+    ['Layang-layang', 'Potong menjadi 3 segitiga, balik 2 segitiga → persegi panjang dengan p = d₁ dan l = ½ × d₂.', 'L = ½ × d₁ × d₂', 'K = 2 × (s₁ + s₂)']
+  ];
+  view.innerHTML = `<header class="phead"><div class="kel"><i></i>Kelompok 1<i></i></div><h1 class="ptitle"><span style="color:#7A8F3A">Ringkasan </span><span style="color:#F58DA2">Rumus</span></h1><div class="ribbon">Luas &amp; Keliling Bangun Datar</div></header><div class="woodstrip wood"></div>
+  <div class="wrap"><div class="card"><h2 class="sec">Semua Rumus yang Kita Temukan</h2>
+  <div style="overflow-x:auto"><table class="sum"><tr><th>Bangun</th><th>Cara menemukan luas</th><th>Luas</th><th>Keliling</th></tr>
+  ${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${seg(r[1])}</td><td class="f">${r[2]}</td><td class="f">${r[3]}</td></tr>`).join('')}</table></div>
+  <h3 style="margin-top:16px">Kesimpulan</h3>
+  <ul><li><b>Luas</b> semua bangun berawal dari menghitung petak pada persegi panjang. Bangun lain diubah (dipotong lalu ditempel) menjadi persegi panjang atau jajargenjang tanpa membuang atau menambah bagian, sehingga luasnya tetap.</li>
+  <li><b>Keliling</b> semua bangun ditemukan dengan cara yang sama: melilitkan tali di sepanjang tepi bangun, lalu membentangkan dan mengukurnya. Keliling = jumlah panjang semua sisi. Sisi yang sama panjang dikelompokkan sehingga muncul perkalian (2 × …, 4 × …).</li></ul></div></div>
+  <footer style="color:#5e3720">${FOOT}</footer>`;
+}
+
+/* ---------- Tampilan 1: GAMBAR ALUR ----------
+   Semua gambar langkah ditampilkan sekaligus dan diberi nomor (Gambar 1, 2, ...),
+   seperti susunan gambar pada PDF. Pada setiap gambar, posisi bagian di gambar
+   sebelumnya tetap terlihat sebagai bayangan putus-putus, ditambah panah perpindahan.
+   flow  : daftar langkah animasi yang dijadikan gambar, mis. [0, 1, 3]
+   texts : teks langkah animasi; keterangan gambar ke-n = gabungan teks langkah
+           setelah gambar ke-(n-1) sampai langkah gambar ke-n. */
+function Flow(root, getGeo, getFlow, getTexts) {
+  function refresh() {
+    const geo = getGeo(), flow = getFlow(), tx = getTexts();
+    root.innerHTML = flow.map((i, n) => {
+      const from = n === 0 ? 0 : flow[n - 1] + 1;
+      const cap = tx.slice(from, i + 1).join(' ');
+      return `<figure class="fig"><span class="fnum">${n + 1}</span><svg class="ds" viewBox="0 0 ${geo.W} ${geo.H}"></svg><figcaption><b>Gambar ${n + 1}.</b> ${seg(cap)}</figcaption></figure>`;
+    }).join('');
+    root.querySelectorAll('svg').forEach((svg, n) => {
+      const i = flow[n];
+      if (geo.drawFlow) geo.drawFlow(svg, i, n === 0 ? null : flow[n - 1], n);
+      else geo.draw(svg, i, 1);
+    });
+  }
+  refresh();
+  return { refresh: refresh };
+}
+
+/* ---------- Tampilan 2: ANIMASI ----------
+   Satu gambar yang bergerak langkah demi langkah, daftar langkah di samping. */
+function Scene(root, getGeo, getTexts) {
+  const svg = root.querySelector('svg'), ol = root.querySelector('.steps');
+  const bPrev = root.querySelector('.b-prev'), bNext = root.querySelector('.b-next');
+  let geo, step = 0, run = 0, playId = 0;
+  function paint(t) { svg.innerHTML = ''; geo.draw(svg, step, t); }
+  function texts() {
+    const tx = getTexts();
+    ol.innerHTML = tx.map((s, i) => `<li class="${i === step ? 'on' : ''}${i < step ? ' done' : ''}" data-i="${i}"><b class="sn">${i === 0 ? 'Amati' : 'Langkah ' + i}</b>${seg(s)}</li>`).join('');
+    bPrev.disabled = step === 0; bNext.disabled = step === geo.N;
+  }
+  function refresh() { geo = getGeo(); svg.setAttribute('viewBox', `0 0 ${geo.W} ${geo.H}`); run++; paint(1); texts(); }
+  function goStep(n, anim) {
+    n = Math.max(0, Math.min(geo.N, n)); step = n; run++; const my = run; texts();
+    if (anim === false || n === 0) { paint(1); return Promise.resolve(true); }
+    return animate(geo.dur[n] || 1400, t => { if (my !== run) return false; paint(t); });
+  }
+  ol.addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; playId++; const i = +li.dataset.i; goStep(i, i === step + 1); });
+  bNext.onclick = () => { playId++; goStep(step + 1); };
+  bPrev.onclick = () => { playId++; goStep(step - 1, false); };
+  root.querySelector('.b-reset').onclick = () => { playId++; goStep(0, false); };
+  root.querySelector('.b-play').onclick = async () => {
+    const id = ++playId; goStep(0, false);
+    for (let i = 1; i <= geo.N; i++) { await sleep(800); if (id !== playId) return; await goStep(i); if (id !== playId) return; }
+  };
+  refresh();
+  return { refresh: refresh };
+}
+
+/* Isi satu kartu Luas / Keliling: gambar alur, animasi, lalu kotak rumus */
+const viewsHTML = `<h3 class="vh"><span>Tampilan 1</span> Gambar Alur</h3>
+  <div class="flow"></div>
+  <h3 class="vh"><span>Tampilan 2</span> Animasi</h3>
+  <div class="scene anim"><div><svg class="ds"></svg><div class="sbtns"><button class="btn ghost b-prev">◀ Mundur</button><button class="btn b-next">Langkah berikutnya ▶</button><button class="btn ghost b-play">▶ Putar semua</button><button class="btn ghost b-reset">↺ Ulang</button></div></div><div><ol class="steps"></ol></div></div>
+  <div class="fbox"></div>`;
+
+/* ---------- Gambar utama "Kenali Bangunnya" ---------- */
+function drawMain(svg, sh, st, opt) {
+  svg.innerHTML = ''; const W = 600, H = 400; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const g = sh.geom(st), names = g.order.split(''), Vu = names.map(n => g.V[n]), xs = Vu.map(v => v[0]), ys = Vu.map(v => v[1]);
+  const m = makeMap(Math.min(...xs) - 1.9, Math.max(...xs) + 1.9, Math.min(...ys) - 1.5, Math.max(...ys) + 1.5, W, H, 4, 54), P = m.P, U = m.U;
+  if (opt.grid) {
+    const sx = ((m.ox % U) + U) % U, sy = ((m.oy % U) + U) % U;
+    for (let x = sx; x < W; x += U) line(svg, [x, 0], [x, H], { stroke: '#efdcc6', 'stroke-width': 1 });
+    for (let y = sy; y < H; y += U) line(svg, [0, y], [W, y], { stroke: '#efdcc6', 'stroke-width': 1 });
+  }
+  const V = Vu.map(v => P(v[0], v[1])), c = centroid(V);
+  if (g.cells) {
+    const { cols, rows, colors } = g.cells;
+    for (let r = 0; r < rows; r++) for (let cc = 0; cc < cols; cc++) { const q = P(cc, rows - r); S('rect', { x: q[0], y: q[1], width: U, height: U, fill: colors[cc % 2], stroke: '#333', 'stroke-width': 1 }, svg); }
+  } else S('polygon', { points: pts(V), fill: sh.fill }, svg);
+  sh.extras && sh.extras(svg, P, U, st);
+  S('polygon', { points: pts(V), fill: 'none', stroke: '#1d1d1d', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, svg);
+  if (opt.angles) names.forEach((n, i) => angleMark(svg, V[i], V[(i + 3) % 4], V[(i + 1) % 4]));
+  g.sides.forEach((sd, i) => dim(svg, V[i], V[(i + 1) % 4], sd[3] + ' ' + eq(sd[1]) + ' ' + fmt(sd[1]), c, SIDEC[sd[2]], 14));
+  names.forEach((n, i) => label(svg, outward(V[i], c, 19), n, { 'font-size': 19 }));
+  if (opt.angles) label(svg, [W / 2, H - 14], '∠A + ∠B + ∠C + ∠D = 360°', { 'font-size': 14, fill: '#C2185B' });
+}
+
+/* ---------- Halaman satu bangun ---------- */
+function maxOf(p, st) { return typeof p.max === 'function' ? p.max(st) : p.max; }
+
+function showShape(id) {
+  const sh = SHAPES[id], st = {}; sh.params.forEach(p => st[p.k] = p.v);
+  document.documentElement.style.setProperty('--head', sh.head);
+  const idx = ORDER.indexOf(id), prev = ORDER[idx - 1], next = ORDER[idx + 1];
+  view.innerHTML = `<div class="ctrlbar" id="ctrl"></div>
+  <header class="phead"><div class="kel"><i></i>Kelompok 1<i></i></div>
+   <h1 class="ptitle">${sh.title.map(x => `<span style="color:${x[1]}">${x[0]}</span>`).join('')}</h1>
+   <div class="ribbon">Bangun Datar ${sh.name}</div></header>
+  <div class="woodstrip wood"></div>
+  <div class="wrap">
+  <section class="card intro">${coverHTML(sh)}<div><h2 class="sec">Apa itu ${sh.name}?</h2><p>${seg(sh.intro)}</p></div></section>
+  <section class="card"><h2 class="sec">Kenali Bangunnya</h2><div class="scene"><div><svg class="ds" id="mainSvg"></svg>
+   <div class="opts"><label><input type="checkbox" id="optAng">Tampilkan besar sudut</label><label><input type="checkbox" id="optGrid" checked>Tampilkan petak satuan</label></div></div>
+   <div><h3>Sifat-sifat ${sh.name}</h3><ul class="sifat">${sh.sifat.map(x => `<li>${seg(x)}</li>`).join('')}</ul>
+   <p class="hint">🖐️ Geser slider di bagian atas layar untuk mengubah bentuk. Gambar, animasi, dan contoh perhitungan di bawah ikut berubah.</p></div></div></section>
+  <section class="card" id="luasCard"><h2 class="sec">Luas</h2>${viewsHTML}</section>
+  <section class="card" id="kelCard"><h2 class="sec">Keliling</h2>${viewsHTML}</section>
+  <section class="card"><h2 class="sec">Ayo Berlatih</h2><div class="qz"></div></section>
+  <div class="pager">${prev ? `<button class="btn ghost" data-go="${prev}">◀ ${SHAPES[prev].name}</button>` : '<span></span>'}${next ? `<button class="btn" data-go="${next}">${SHAPES[next].name} ▶</button>` : `<button class="btn" data-go="sum">Ringkasan Rumus ▶</button>`}</div>
+  </div><footer style="color:#5e3720">${FOOT}</footer>`;
+
+  const mainSvg = document.getElementById('mainSvg'), optA = document.getElementById('optAng'), optG = document.getElementById('optGrid');
+  const redrawMain = () => drawMain(mainSvg, sh, st, { angles: optA.checked, grid: optG.checked });
+  optA.onchange = redrawMain; optG.onchange = redrawMain;
+  /* Luas & Keliling: tampilan gambar alur + tampilan animasi + kotak rumus */
+  /* gambar alur memakai bidang gambar lebih sempit agar bangun & tulisan tampak lebih besar */
+  const grid = !!sh.geom(st).cells;
+  const luasFlowGeo = () => sh.luas(st, grid ? 640 : 560, grid ? 440 : 350);
+  const luasAnimGeo = () => sh.luas(st, 720, grid ? 450 : 390);
+  const kelGeo = () => ropeScene(sh, st, 720, 400);
+  function views(card, mkFlow, mkAnim, flow, texts, box) {
+    const f = Flow(card.querySelector('.flow'), mkFlow, flow, texts);
+    const a = Scene(card.querySelector('.anim'), mkAnim, texts);
+    const b = card.querySelector('.fbox');
+    const r = () => { b.innerHTML = seg(box()); };
+    r();
+    return { refresh() { f.refresh(); a.refresh(); r(); } };
+  }
+  const luas = views(document.getElementById('luasCard'), luasFlowGeo, luasAnimGeo, () => sh.luasFlow, () => sh.luasTexts(st), () => sh.luasBox(st));
+  const kel = views(document.getElementById('kelCard'), kelGeo, kelGeo, () => [0, 1, 2, 3], () => kelTexts(sh, st), () => sh.kelBox(st));
+  function update() { redrawMain(); luas.refresh(); kel.refresh(); }
+
+  /* slider pengubah bentuk */
+  const ctrl = document.getElementById('ctrl');
+  ctrl.innerHTML = '<span class="ctl-t">🔧 Ubah bentuk:</span>' + sh.params.map(p => `<label class="sl"><span>${seg(p.label)}</span><input type="range" data-k="${p.k}" min="${p.min}" max="${maxOf(p, st)}" step="1" value="${st[p.k]}"><b data-v="${p.k}">${st[p.k]}</b></label>`).join('') + '<button class="btn ghost" id="rnd">🎲 Acak</button><button class="btn ghost" id="rst">↺ Awal</button>';
+  function sync() {
+    sh.fix && sh.fix(st);
+    sh.params.forEach(p => {
+      const inp = ctrl.querySelector(`input[data-k="${p.k}"]`);
+      inp.max = maxOf(p, st); inp.value = st[p.k];
+      ctrl.querySelector(`b[data-v="${p.k}"]`).textContent = st[p.k];
+    });
+  }
+  ctrl.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { st[inp.dataset.k] = +inp.value; sync(); update(); }));
+  ctrl.querySelector('#rnd').onclick = () => { sh.params.forEach(p => { st[p.k] = rnd(p.min, maxOf(p, st)); }); sync(); update(); };
+  ctrl.querySelector('#rst').onclick = () => { sh.params.forEach(p => st[p.k] = p.v); sync(); update(); };
+  redrawMain();
+
+  /* latihan soal */
+  const qz = view.querySelector('.qz'); let q;
+  function newQ() {
+    q = sh.quiz();
+    qz.innerHTML = `<p class="qq">${q.q}</p><label>Luas = <input class="qL" inputmode="decimal"> cm²</label><label>Keliling = <input class="qK" inputmode="decimal"> cm</label>
+   <div class="sbtns"><button class="btn b-chk">Periksa</button><button class="btn ghost b-sol">Lihat pembahasan</button><button class="btn ghost b-new">Soal baru</button></div><div class="fb"></div>`;
+    qz.querySelector('.b-new').onclick = newQ;
+    qz.querySelector('.b-sol').onclick = () => { qz.querySelector('.fb').innerHTML = `<div class="sol">${q.sol}</div>`; };
+    qz.querySelector('.b-chk').onclick = () => {
+      const v = s => parseFloat(String(s).replace(',', '.'));
+      const L = v(qz.querySelector('.qL').value), K = v(qz.querySelector('.qK').value);
+      const okL = Math.abs(L - q.L) < 0.01, okK = Math.abs(K - q.K) < 0.01;
+      qz.querySelector('.fb').innerHTML = `<div class="${okL ? 'ok' : 'no'}">${okL ? '✅ Luas benar.' : '❌ Luas belum tepat. Ingat rumus yang sudah kita temukan.'}</div><div class="${okK ? 'ok' : 'no'}">${okK ? '✅ Keliling benar.' : '❌ Keliling belum tepat. Ingat: keliling = jumlah semua sisi.'}</div>${okL && okK ? '<div class="ok">🎉 Hebat! Coba soal baru.</div>' : ''}`;
+    };
+  }
+  newQ();
+}
+
+route();
+</script>
+</body>
+</html>
